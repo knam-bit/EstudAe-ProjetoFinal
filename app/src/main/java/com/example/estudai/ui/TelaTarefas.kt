@@ -1,3 +1,4 @@
+
 package com.example.estudai.ui
 
 import androidx.compose.foundation.layout.Arrangement
@@ -14,12 +15,14 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,15 +35,19 @@ import androidx.compose.ui.unit.dp
 import com.example.estudai.data.Tarefa
 import com.example.estudai.data.TarefaDao
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.flow
 
 @Composable
 fun TelaTarefas(
     dao: TarefaDao,
     modifier: Modifier = Modifier
 ) {
-    val tarefas by dao.listarTarefas().collectAsState(
-        initial = emptyList()
-    )
+    var carregando by remember { mutableStateOf(true) }
+    var erro by remember { mutableStateOf<String?>(null) }
+    var tarefas by remember { mutableStateOf<List<Tarefa>>(emptyList()) }
+    var tentativa by remember { mutableStateOf(0) }
 
     val scope = rememberCoroutineScope()
 
@@ -48,6 +55,26 @@ fun TelaTarefas(
     var descricao by remember { mutableStateOf("") }
     var dataEntrega by remember { mutableStateOf("") }
     var tarefaExcluir by remember { mutableStateOf<Tarefa?>(null) }
+
+    // Observa as tarefas e trata os quatro estados.
+    LaunchedEffect(dao, tentativa) {
+        carregando = true
+        erro = null
+
+        dao.listarTarefas()
+            .onStart {
+                carregando = true
+            }
+            .catch { exception ->
+                erro = exception.message ?: "Erro ao carregar tarefas."
+                carregando = false
+            }
+            .collect { lista ->
+                tarefas = lista
+                erro = null
+                carregando = false
+            }
+    }
 
     val concluidas = tarefas.count { it.concluida }
     val pendentes = tarefas.size - concluidas
@@ -135,12 +162,62 @@ fun TelaTarefas(
 
         Spacer(modifier = Modifier.height(8.dp))
 
-        if (tarefas.isEmpty()) {
+        // ESTADO 1: CARREGANDO
+        if (carregando) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                CircularProgressIndicator()
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Text("Carregando tarefas...")
+            }
+        }
+
+        // ESTADO 2: ERRO
+        else if (erro != null) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = "Não foi possível carregar as tarefas.",
+                    color = MaterialTheme.colorScheme.error
+                )
+
+                Text(
+                    text = erro ?: "",
+                    style = MaterialTheme.typography.bodySmall
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Button(
+                    onClick = {
+                        tentativa++
+                    }
+                ) {
+                    Text("Tentar novamente")
+                }
+            }
+        }
+
+        // ESTADO 3: VAZIO
+        else if (tarefas.isEmpty()) {
             Text(
                 text = "Nenhuma tarefa cadastrada ainda.",
                 modifier = Modifier.padding(vertical = 16.dp)
             )
-        } else {
+        }
+
+        // ESTADO 4: SUCESSO
+        else {
             LazyColumn(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -185,11 +262,6 @@ fun TelaTarefas(
                                             "Concluída"
                                         } else {
                                             "Pendente"
-                                        },
-                                        color = if (tarefa.concluida) {
-                                            MaterialTheme.colorScheme.primary
-                                        } else {
-                                            MaterialTheme.colorScheme.onSurface
                                         }
                                     )
                                 }
@@ -225,6 +297,7 @@ fun TelaTarefas(
             }
         }
     }
+
     tarefaExcluir?.let { tarefa ->
         AlertDialog(
             onDismissRequest = {

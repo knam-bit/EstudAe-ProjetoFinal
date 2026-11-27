@@ -64,12 +64,14 @@ As regras gerais estão em [`AGENTS.md`](../AGENTS.md).
 | 27/10/2026 | Ketsoanny | Criar uma interface inicial funcional para o EstudAe. | Proposta de código para `TelaInicial.kt` utilizando Jetpack Compose, com o nome do aplicativo, uma mensagem de boas-vindas e botões para acessar as funcionalidades. | A proposta foi apresentada para corrigir a incompatibilidade dos parâmetros e estruturar a tela inicial. A aplicação e a compilação do código ainda precisavam ser confirmadas. | Não | Verificar no Git |
 | 27/10/2026 | Ketsoanny | Identificar as próximas etapas necessárias para a conclusão do EstudAe. | Checklist para conferir as funcionalidades de matérias, horários, tarefas, rotina, navegação, Retrofit e documentação. | Organizamos as próximas verificações para evitar duplicação de trabalho e identificar as pendências reais antes da entrega final. | Parcial | Não se aplica |
 | 28/10/2026 | Larissa Vitoria da Silva | Corrigir e finalizar as telas de Rotina, Tarefas e Tela Inicial do EstudAe, revisar a organização dos pacotes e registrar o uso de IA. | Orientações para integrar a tela de Rotina ao `HorarioEstudoDao`, corrigir a implementação da `TelaTarefas`, remover a declaração indevida `annotation class TelaTarefas`, organizar os pacotes e implementar a `TelaInicial`. | Corrigimos e organizamos os arquivos do projeto, ajustamos a integração da tela de Rotina com o `HorarioEstudoDao`, corrigimos a utilização do `TarefaDao` na tela de Tarefas, removemos a declaração indevida `annotation class TelaTarefas`, implementamos a `TelaInicial` e registramos o uso de IA. | Sim | Verificar no Git |
+| 27/11/2026 | Larissa Vitoria da Silva | Configurar a identidade visual do aplicativo EstudAe, incluindo nome, cores e ícone personalizado. | Orientações para configurar o nome no `strings.xml`, ajustar as cores no `Color.kt`, remover cores roxas de fábrica não utilizadas, conferir o tema no `AndroidManifest.xml`, criar o ícone pelo Image Asset Studio e salvar em `loja/icone-512.png`. | Personalizamos a identidade visual do aplicativo, ajustando o nome, as cores, o tema e o ícone. | Sim | Verificar no Git |
+| 27/11/2026 | Larissa Vitoria da Silva | Adaptar a `TelaTarefas.kt` para mostrar os quatro estados e incluir o botão "Tentar novamente". | Orientações para implementar os estados de carregamento, sucesso, erro e lista vazia, além do botão para realizar uma nova tentativa. | Adaptamos a tela de tarefas para apresentar os quatro estados e incluímos o botão para tentar novamente. | Sim | Verificar no Git |
+
 ## O que aprendemos
 
 _Preencham ao final (M6): o que a IA fez bem, onde errou, o que cada integrante aprendeu e conseguiria fazer sozinho._
 
 ## Mudança pequena feita sem IA (treino para 10/12)
-
 | Integrante | O que mudou no app | Data |
 |---|---|---|
 | Larissa | | |

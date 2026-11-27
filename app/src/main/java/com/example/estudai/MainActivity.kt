@@ -5,68 +5,58 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.ViewModelProvider
 import com.example.estudai.data.AppDatabase
 import com.example.estudai.data.Materia
-import com.example.estudai.ui.theme.EstudaiTheme
-import kotlinx.coroutines.launch
+import com.example.estudai.viewmodel.MateriaViewModel
+import com.example.estudai.viewmodel.MateriaViewModelFactory
+import com.example.estudai.viewmodel.UiState
 
 class MainActivity : ComponentActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val dao = AppDatabase.getDatabase(applicationContext).materiaDao()
+        val dao = AppDatabase
+            .getDatabase(applicationContext)
+            .materiaDao()
+
+        val factory = MateriaViewModelFactory(dao)
+
+        val materiaViewModel = ViewModelProvider(
+            this,
+            factory
+        )[MateriaViewModel::class.java]
 
         setContent {
-            EstudaiTheme {
-                TelaMaterias(
-                    dao = dao,
-                    aoInserir = { materia ->
-                        lifecycleScope.launch {
-                            dao.inserir(materia)
-                        }
-                    },
-                    aoExcluir = { materia ->
-                        lifecycleScope.launch {
-                            dao.excluir(materia)
-                        }
-                    }
-                )
-            }
+            TelaMaterias(materiaViewModel)
         }
     }
 }
 
 @Composable
-fun TelaMaterias(
-    dao: com.example.estudai.data.MateriaDao,
-    aoInserir: (Materia) -> Unit,
-    aoExcluir: (Materia) -> Unit
-) {
+fun TelaMaterias(viewModel: MateriaViewModel) {
+    val estado by viewModel.uiState.collectAsState()
+
     var nome by remember { mutableStateOf("") }
     var professor by remember { mutableStateOf("") }
+    var descricao by remember { mutableStateOf("") }
 
-    val materias by dao.listarTodas().collectAsState(initial = emptyList())
-
-    Scaffold(
-        modifier = Modifier.fillMaxSize()
-    ) { padding ->
+    MaterialTheme {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(padding)
-                .padding(16.dp)
+                .padding(20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Matérias do Estudai",
-                style = MaterialTheme.typography.headlineSmall
+                stringResource(R.string.titulo_materias),
+                style = MaterialTheme.typography.headlineMedium
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -74,58 +64,86 @@ fun TelaMaterias(
             OutlinedTextField(
                 value = nome,
                 onValueChange = { nome = it },
-                label = { Text("Nome da matéria") },
-                modifier = Modifier.fillMaxWidth()
+                label = {
+                    Text(stringResource(R.string.nome_materia))
+                }
             )
-
-            Spacer(modifier = Modifier.height(8.dp))
 
             OutlinedTextField(
                 value = professor,
                 onValueChange = { professor = it },
-                label = { Text("Nome do professor") },
-                modifier = Modifier.fillMaxWidth()
+                label = {
+                    Text(stringResource(R.string.professor))
+                }
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            OutlinedTextField(
+                value = descricao,
+                onValueChange = { descricao = it },
+                label = {
+                    Text(stringResource(R.string.descricao))
+                }
+            )
 
-            Button(
-                onClick = {
-                    if (nome.isNotBlank() && professor.isNotBlank()) {
-                        aoInserir(
-                            Materia(
-                                nome = nome.trim(),
-                                professor = professor.trim()
-                            )
+            Button(onClick = {
+                if (nome.isNotBlank() && professor.isNotBlank()) {
+                    viewModel.inserir(
+                        Materia(
+                            nome = nome,
+                            professor = professor,
+                            descricao = descricao
                         )
-                        nome = ""
-                        professor = ""
-                    }
-                },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Salvar matéria")
+                    )
+                    nome = ""
+                    professor = ""
+                    descricao = ""
+                }
+            }) {
+                Text(stringResource(R.string.adicionar_materia))
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
-            Text(
-                text = "Matérias cadastradas",
-                style = MaterialTheme.typography.titleMedium
-            )
+            when (val estadoAtual = estado) {
+                is UiState.Carregando -> {
+                    CircularProgressIndicator()
+                    Text(stringResource(R.string.carregando))
+                }
 
-            LazyColumn {
-                items(materias, key = { it.id }) { materia ->
-                    ListItem(
-                        headlineContent = { Text(materia.nome) },
-                        supportingContent = { Text("Professor: ${materia.professor}") },
-                        trailingContent = {
-                            TextButton(onClick = { aoExcluir(materia) }) {
-                                Text("Excluir")
-                            }
-                        }
+                is UiState.Vazio -> {
+                    Text(stringResource(R.string.lista_vazia))
+                }
+
+                is UiState.Erro -> {
+                    Text(
+                        stringResource(
+                            R.string.erro,
+                            estadoAtual.mensagem
+                        )
                     )
-                    HorizontalDivider()
+
+                    Button(onClick = {
+                        viewModel.tentarNovamente()
+                    }) {
+                        Text(stringResource(R.string.tentar_novamente))
+                    }
+                }
+
+                is UiState.Sucesso<*> -> {
+                    val materias = estadoAtual.dados as List<Materia>
+
+                    materias.forEach { materia ->
+                        Text("${materia.nome} - ${materia.professor}")
+                        Text(materia.descricao)
+
+                        TextButton(onClick = {
+                            viewModel.excluir(materia)
+                        }) {
+                            Text(stringResource(R.string.excluir))
+                        }
+
+                        HorizontalDivider()
+                    }
                 }
             }
         }

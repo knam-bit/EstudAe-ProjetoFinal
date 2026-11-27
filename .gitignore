@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+# Chaves de assinatura do aplicativo
+*.jks
+*.keystore
+key.properties
+# Arquivos gerados da versão Release
+/app/release/

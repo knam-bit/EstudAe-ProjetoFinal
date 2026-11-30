@@ -201,6 +201,65 @@ Representa uma tarefa de estudo.
 
 > Exclusão não será prioridade da versão inicial para manter o escopo controlado.
 
+### Implementação dos DAOs
+
+Além das operações necessárias descritas anteriormente, o código do projeto possui três interfaces DAO responsáveis pelo acesso às entidades do banco de dados Room: `MateriaDao`, `HorarioEstudoDao` e `TarefaDao`.
+
+#### 1. MateriaDao
+
+Responsável pelo gerenciamento dos registros da tabela `materias`.
+
+| Operação | Método | Anotação | Descrição |
+|---|---|---|---|
+| Inserir | `inserir(materia)` | `@Insert` | Cadastra uma nova matéria. |
+| Listar | `listarTodas()` | `@Query` | Consulta todas as matérias, organizadas em ordem alfabética pelo nome. |
+| Atualizar | `atualizar(materia)` | `@Update` | Atualiza os dados de uma matéria. |
+| Excluir | `excluir(materia)` | `@Delete` | Exclui uma matéria. |
+
+#### 2. HorarioEstudoDao
+
+Responsável pelo gerenciamento dos registros da tabela `horarios_estudo`.
+
+| Operação | Método | Anotação | Descrição |
+|---|---|---|---|
+| Inserir | `inserir(horario)` | `@Insert` | Cadastra um novo horário de estudo. |
+| Listar | `listarTodos()` | `@Query` | Consulta os horários, organizando os dias da semana de segunda-feira a domingo e os horários em ordem crescente. |
+| Atualizar | `atualizar(horario)` | `@Update` | Atualiza os dados de um horário. |
+| Excluir | `excluir(horario)` | `@Delete` | Exclui um horário. |
+
+#### 3. TarefaDao
+
+Responsável pelo gerenciamento dos registros da tabela `tarefas`.
+
+| Operação | Método | Anotação | Descrição |
+|---|---|---|---|
+| Inserir | `inserir(tarefa)` | `@Insert` | Cadastra uma nova tarefa. |
+| Listar | `listarTarefas()` | `@Query` | Consulta as tarefas em ordem decrescente de ID. |
+| Atualizar | `atualizar(tarefa)` | `@Update` | Atualiza os dados da tarefa, incluindo seu estado de conclusão. |
+| Excluir | `excluir(tarefa)` | `@Delete` | Exclui uma tarefa. |
+
+#### 4. Características técnicas
+
+- **Room:** biblioteca utilizada para o acesso ao banco de dados local.
+- **@Dao:** identifica as interfaces responsáveis pelas operações de acesso aos dados.
+- **@Insert:** permite inserir registros.
+- **@Query:** permite executar consultas SQL.
+- **@Update:** permite atualizar registros.
+- **@Delete:** permite excluir registros.
+- **Flow:** utilizado nos métodos de listagem para observar alterações nos dados.
+- **suspend:** utilizado nos métodos de inserção, atualização e exclusão, permitindo sua execução por meio de corrotinas.
+
+#### 5. Resultado da conferência dos DAOs
+
+A análise dos três arquivos Kotlin confirmou a existência das quatro operações básicas em cada DAO.
+
+| DAO | Inserir | Listar | Atualizar | Excluir |
+|---|---|---|---|---|
+| `MateriaDao` | Implementado | Implementado | Implementado | Implementado |
+| `HorarioEstudoDao` | Implementado | Implementado | Implementado | Implementado |
+| `TarefaDao` | Implementado | Implementado | Implementado | Implementado |
+
+**Conclusão:** Após a análise dos códigos, foi confirmado que os três DAOs (`MateriaDao`, `HorarioEstudoDao` e `TarefaDao`) possuem métodos implementados para inserir, listar, atualizar e excluir registros no banco de dados local Room. A conferência confirma a presença dessas operações no código-fonte, enquanto a validação do funcionamento depende da realização dos testes no aplicativo.
 ---
 
 ## 8. Arquitetura e tecnologias

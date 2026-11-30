@@ -1,6 +1,7 @@
 package com.example.estudai
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
@@ -65,25 +66,42 @@ class MainActivity : ComponentActivity() {
 
                         aoInserirMateria = { materia ->
                             lifecycleScope.launch {
-                                materiaDao.inserir(materia)
+                                try {
+                                    materiaDao.inserir(materia)
+                                } catch (exception: Exception) {
+                                    mostrarErro("Não foi possível salvar a matéria. Tente novamente.")
+                                }
                             }
                         },
 
                         aoExcluirMateria = { materia ->
                             lifecycleScope.launch {
-                                materiaDao.excluir(materia)
+                                try {
+                                    materiaDao.excluir(materia)
+                                } catch (exception: Exception) {
+                                    mostrarErro("Não foi possível excluir a matéria. Tente novamente.")
+                                }
                             }
                         },
 
                         aoAtualizarMateria = { materia ->
                             lifecycleScope.launch {
-                                materiaDao.atualizar(materia)
+                                try {
+                                    materiaDao.atualizar(materia)
+                                } catch (exception: Exception) {
+                                    mostrarErro("Não foi possível atualizar a matéria. Tente novamente.")
+                                }
                             }
                         }
                     )
                 }
             }
         }
+    }
+
+    // Mostra uma mensagem curta na parte de baixo da tela quando algo falha no banco.
+    private fun mostrarErro(mensagem: String) {
+        Toast.makeText(this, mensagem, Toast.LENGTH_LONG).show()
     }
 }
 

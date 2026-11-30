@@ -53,6 +53,12 @@ fun TelaRotina(
         mutableStateOf<HorarioEstudo?>(null)
     }
 
+    // MENSAGEM DE ERRO AO SALVAR OU EXCLUIR
+
+    var mensagemErro by remember {
+        mutableStateOf<String?>(null)
+    }
+
     Scaffold(
         modifier = modifier,
         containerColor = Bege,
@@ -255,11 +261,18 @@ fun TelaRotina(
                             horario = horario.trim()
                         )
 
-                        dao.inserir(novoHorario)
+                        mensagemErro = null
 
-                        materia = ""
-                        dia = ""
-                        horario = ""
+                        try {
+                            dao.inserir(novoHorario)
+
+                            materia = ""
+                            dia = ""
+                            horario = ""
+                        } catch (exception: Exception) {
+                            mensagemErro =
+                                "Não foi possível salvar o horário. Tente novamente."
+                        }
                     }
                 },
                 modifier = Modifier
@@ -278,6 +291,18 @@ fun TelaRotina(
                     text = "Adicionar à rotina",
                     fontWeight = FontWeight.Bold,
                     fontSize = 14.sp
+                )
+            }
+
+            // EXIBE ERRO AO SALVAR OU EXCLUIR
+
+            if (mensagemErro != null) {
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Text(
+                    text = mensagemErro ?: "",
+                    color = Color(0xFF9B5148),
+                    fontSize = 12.sp
                 )
             }
 
@@ -488,7 +513,12 @@ fun TelaRotina(
                 TextButton(
                     onClick = {
                         scope.launch {
-                            dao.excluir(item)
+                            try {
+                                dao.excluir(item)
+                            } catch (exception: Exception) {
+                                mensagemErro =
+                                    "Não foi possível excluir o horário. Tente novamente."
+                            }
                             horarioExcluir = null
                         }
                     }

@@ -67,9 +67,9 @@ com.petshop/
 | **Ana Beatriz Costa** | Cadastro e gerenciamento de matérias, criação da entidade `Materia`, DAO e integração com o banco de dados Room. |
 | **Ketsoanny Nathielly** | Cadastro, listagem, edição e conclusão de tarefas, além da documentação do projeto. |
 | **Ikalimony Helissa** | Desenvolvimento do cadastro e gerenciamento de horários de estudo, incluindo organização da rotina acadêmica. |
-| **Estefani Maria** | Apoio à integração das funcionalidades, revisão das interfaces, testes do aplicativo e verificação do funcionamento das telas. |
+| **Larissa Vitoria** | Apoio à integração das funcionalidades, revisão das interfaces, testes do aplicativo e verificação do funcionamento das telas. |
 
-> A divisão apresentada para Ikalimony Helissa e Estefani Maria é uma sugestão de organização e deverá ser ajustada caso as responsabilidades combinadas pelo grupo sejam diferentes.
+> A divisão apresentada para Ikalimony Helissa é uma sugestão de organização e deverá ser ajustada caso as responsabilidades combinadas pelo grupo sejam diferentes.
 >
 > Todos os integrantes participam do desenvolvimento, da revisão do código, dos testes e da integração das funcionalidades.
 

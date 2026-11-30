@@ -20,7 +20,6 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 
-// Cores da identidade visual do EstudAê.
 private val BegeTarefas = Color(0xFFF5F1E9)
 private val MarromTarefas = Color(0xFF514238)
 private val VerdeTarefas = Color(0xFF77856B)
@@ -32,12 +31,10 @@ fun TelaTarefas(
     dao: TarefaDao,
     modifier: Modifier = Modifier
 ) {
-    var estado by remember {
-        mutableStateOf<UiState<List<Tarefa>>>(UiState.Carregando)
-    }
-
-    var tentativa by remember { mutableIntStateOf(0) }
-    var mensagemOperacao by remember { mutableStateOf<String?>(null) }
+    var carregando by remember { mutableStateOf(true) }
+    var erro by remember { mutableStateOf<String?>(null) }
+    var tarefas by remember { mutableStateOf<List<Tarefa>>(emptyList()) }
+    var tentativa by remember { mutableStateOf(0) }
 
     val scope = rememberCoroutineScope()
 
@@ -46,33 +43,24 @@ fun TelaTarefas(
     var dataEntrega by remember { mutableStateOf("") }
     var tarefaExcluir by remember { mutableStateOf<Tarefa?>(null) }
 
-    // Observa as tarefas armazenadas no Room.
     LaunchedEffect(dao, tentativa) {
-        estado = UiState.Carregando
+        carregando = true
+        erro = null
 
         dao.listarTarefas()
             .onStart {
-                estado = UiState.Carregando
+                carregando = true
             }
             .catch { exception ->
-                estado = UiState.Erro(
-                    exception.message
-                        ?: "Não foi possível carregar as tarefas."
-                )
+                erro = exception.message ?: "Erro ao carregar tarefas."
+                carregando = false
             }
             .collect { lista ->
-                estado = if (lista.isEmpty()) {
-                    UiState.Vazio
-                } else {
-                    UiState.Sucesso(lista)
-                }
+                tarefas = lista
+                erro = null
+                carregando = false
             }
     }
-
-    // Recupera a lista de tarefas do estado de sucesso.
-    val tarefas =
-        (estado as? UiState.Sucesso<List<Tarefa>>)
-            ?.itens.orEmpty()
 
     val concluidas = tarefas.count { it.concluida }
     val pendentes = tarefas.size - concluidas
@@ -83,7 +71,6 @@ fun TelaTarefas(
             .background(BegeTarefas)
             .padding(16.dp)
     ) {
-
         Text(
             text = "ESTUDAÊ",
             fontSize = 14.sp,
@@ -109,12 +96,10 @@ fun TelaTarefas(
 
         Spacer(modifier = Modifier.height(18.dp))
 
-        // Indicadores de tarefas.
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-
             Card(
                 modifier = Modifier.weight(1f),
                 shape = RoundedCornerShape(16.dp),
@@ -126,10 +111,13 @@ fun TelaTarefas(
                     modifier = Modifier.padding(12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text("Total", color = CinzaTarefas, fontSize = 12.sp)
-
                     Text(
-                        tarefas.size.toString(),
+                        text = "Total",
+                        color = CinzaTarefas,
+                        fontSize = 12.sp
+                    )
+                    Text(
+                        text = tarefas.size.toString(),
                         color = MarromTarefas,
                         fontSize = 23.sp,
                         fontWeight = FontWeight.Bold
@@ -148,10 +136,13 @@ fun TelaTarefas(
                     modifier = Modifier.padding(12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text("Pendentes", color = CinzaTarefas, fontSize = 12.sp)
-
                     Text(
-                        pendentes.toString(),
+                        text = "Pendentes",
+                        color = CinzaTarefas,
+                        fontSize = 12.sp
+                    )
+                    Text(
+                        text = pendentes.toString(),
                         color = VerdeTarefas,
                         fontSize = 23.sp,
                         fontWeight = FontWeight.Bold
@@ -170,10 +161,13 @@ fun TelaTarefas(
                     modifier = Modifier.padding(12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text("Concluídas", color = CinzaTarefas, fontSize = 12.sp)
-
                     Text(
-                        concluidas.toString(),
+                        text = "Concluídas",
+                        color = CinzaTarefas,
+                        fontSize = 12.sp
+                    )
+                    Text(
+                        text = concluidas.toString(),
                         color = VerdeTarefas,
                         fontSize = 23.sp,
                         fontWeight = FontWeight.Bold
@@ -184,7 +178,6 @@ fun TelaTarefas(
 
         Spacer(modifier = Modifier.height(18.dp))
 
-        // Formulário de cadastro.
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(20.dp),
@@ -192,8 +185,9 @@ fun TelaTarefas(
                 containerColor = BrancoTarefas
             )
         ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-
+            Column(
+                modifier = Modifier.padding(16.dp)
+            ) {
                 Text(
                     text = "Adicionar tarefa",
                     fontSize = 18.sp,
@@ -249,26 +243,21 @@ fun TelaTarefas(
 
                 Button(
                     onClick = {
-                        val novaTarefa = Tarefa(
-                            titulo = titulo.trim(),
-                            descricao = descricao.trim(),
-                            dataEntrega = dataEntrega.trim(),
-                            concluida = false
-                        )
+                        if (titulo.isNotBlank()) {
+                            val novaTarefa = Tarefa(
+                                titulo = titulo.trim(),
+                                descricao = descricao.trim(),
+                                dataEntrega = dataEntrega.trim(),
+                                concluida = false
+                            )
 
-                        scope.launch {
-                            try {
+                            scope.launch {
                                 dao.inserir(novaTarefa)
-
-                                titulo = ""
-                                descricao = ""
-                                dataEntrega = ""
-                                mensagemOperacao = null
-
-                            } catch (_: Exception) {
-                                mensagemOperacao =
-                                    "Não foi possível cadastrar a tarefa. Tente novamente."
                             }
+
+                            titulo = ""
+                            descricao = ""
+                            dataEntrega = ""
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
@@ -286,16 +275,6 @@ fun TelaTarefas(
             }
         }
 
-        mensagemOperacao?.let { mensagem ->
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                text = mensagem,
-                color = Color(0xFFB3261E),
-                fontSize = 13.sp
-            )
-        }
-
         Spacer(modifier = Modifier.height(18.dp))
 
         Text(
@@ -307,16 +286,13 @@ fun TelaTarefas(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        // Estados da tela.
-        when (val estadoAtual = estado) {
-
-            is UiState.Carregando -> {
+        when {
+            carregando -> {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(1f),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
+                        .padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     CircularProgressIndicator(
                         color = VerdeTarefas
@@ -331,65 +307,72 @@ fun TelaTarefas(
                 }
             }
 
-            is UiState.Erro -> {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Text(
-                        text = estadoAtual.mensagem,
-                        color = Color(0xFFB3261E)
+            erro != null -> {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = BrancoTarefas
                     )
-
-                    Spacer(modifier = Modifier.height(12.dp))
-
-                    Button(
-                        onClick = { tentativa++ },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = VerdeTarefas
-                        )
-                    ) {
-                        Text("Tentar novamente")
-                    }
-                }
-            }
-
-            is UiState.Vazio -> {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f),
-                    contentAlignment = Alignment.Center
                 ) {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = BrancoTarefas
-                        )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "Nenhuma tarefa cadastrada ainda.",
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(20.dp),
-                            color = CinzaTarefas
+                            text = "Não foi possível carregar as tarefas.",
+                            color = MarromTarefas,
+                            fontWeight = FontWeight.Bold
                         )
+
+                        Text(
+                            text = erro ?: "",
+                            color = CinzaTarefas,
+                            fontSize = 12.sp
+                        )
+
+                        Spacer(modifier = Modifier.height(12.dp))
+
+                        Button(
+                            onClick = { tentativa++ },
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = VerdeTarefas
+                            )
+                        ) {
+                            Text("Tentar novamente")
+                        }
                     }
                 }
             }
 
-            is UiState.Sucesso -> {
+            tarefas.isEmpty() -> {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = BrancoTarefas
+                    )
+                ) {
+                    Text(
+                        text = "Nenhuma tarefa cadastrada ainda.",
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(20.dp),
+                        color = CinzaTarefas
+                    )
+                }
+            }
+
+            else -> {
                 LazyColumn(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     items(
-                        items = estadoAtual.itens,
-                        key = { tarefa -> tarefa.id }
+                        items = tarefas,
+                        key = { it.id }
                     ) { tarefa ->
 
                         Card(
@@ -402,28 +385,18 @@ fun TelaTarefas(
                             Column(
                                 modifier = Modifier.padding(14.dp)
                             ) {
-
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Checkbox(
                                         checked = tarefa.concluida,
                                         onCheckedChange = { marcada ->
-
                                             scope.launch {
-                                                try {
-                                                    dao.atualizar(
-                                                        tarefa.copy(
-                                                            concluida = marcada
-                                                        )
+                                                dao.atualizar(
+                                                    tarefa.copy(
+                                                        concluida = marcada
                                                     )
-
-                                                    mensagemOperacao = null
-
-                                                } catch (_: Exception) {
-                                                    mensagemOperacao =
-                                                        "Não foi possível atualizar a tarefa."
-                                                }
+                                                )
                                             }
                                         },
                                         colors = CheckboxDefaults.colors(
@@ -501,9 +474,7 @@ fun TelaTarefas(
         }
     }
 
-    // Confirmação de exclusão.
     tarefaExcluir?.let { tarefa ->
-
         AlertDialog(
             onDismissRequest = {
                 tarefaExcluir = null
@@ -523,16 +494,8 @@ fun TelaTarefas(
                 Button(
                     onClick = {
                         scope.launch {
-                            try {
-                                dao.excluir(tarefa)
-                                mensagemOperacao = null
-
-                            } catch (_: Exception) {
-                                mensagemOperacao =
-                                    "Não foi possível excluir a tarefa."
-                            }
+                            dao.excluir(tarefa)
                         }
-
                         tarefaExcluir = null
                     },
                     colors = ButtonDefaults.buttonColors(

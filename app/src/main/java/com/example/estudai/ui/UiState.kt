@@ -1,3 +1,4 @@
+
 package com.example.estudai.ui
 
 sealed interface UiState<out T> {
@@ -15,6 +16,6 @@ sealed interface UiState<out T> {
 
     // Os dados foram carregados com sucesso.
     data class Sucesso<T>(
-        val itens: List<T>
+        val itens: T
     ) : UiState<T>
 }

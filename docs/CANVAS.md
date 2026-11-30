@@ -53,8 +53,8 @@
 | F1 | Cadastrar matérias             | Sim        | **Ana Beatriz Costa**   |
 | F2 | Cadastrar horários de estudo   | Sim        | **Ikalimony Helissa**   |
 | F3 | Cadastrar e concluir tarefas   | Sim        | **Ketsoanny Nathielly** |
-| F4 | Visualizar a rotina de estudos | Sim        | **Estefani Maria**      |
-| F5 | Navegação e interface tela inicial | Sim        | **Larissa Vitoria**      |
+| F4 | Visualizar a rotina de estudos | Sim        |**Ikalimony Helissa**    |
+| F5 | Navegação e interface tela inicial | Sim    | **Larissa Vitoria**     |
 
 
 A tela inicial, a navegação e o padrão visual que sustentam F1–F4 ficam com **Larissa Vitoria da Silva B3** (ver Bloco 9).
@@ -137,7 +137,7 @@ A identidade visual será **jovem, simples e organizada**, utilizando elementos 
 | **Ana Beatriz Costa**           | Dev / matérias e dados        | Cadastro de matérias, entidade, DAO e banco Room, integração com a interface, erros de persistência | Cadastro de matérias e persistência local      |
 | **Ketsoanny Nathielly**         | Dev / tarefas e documentação  | Cadastro de tarefas, conclusão de tarefas, persistência com Room, `README.md`, `PRD.md` e `docs/USO_DE_IA.md`, acompanhamento dos commits | Tarefas funcionais e documentação atualizada   |
 | **Ikalimony Helissa**           | Dev / horários de estudo      | Cadastro de horários (matéria, dia e horário), listagem, integração com Room alinhada com Ana     | Horários cadastrados e exibidos corretamente   |
-| **Estefani Maria**              | Dev / rotina e testes         | Tela de visualização da rotina, integração de horários, matérias e tarefas, testes e capturas de tela em `docs/telas/` | Rotina integrada e testes documentados         |
+| **Larissa Vitoria da Silva B3**  | Dev / rotina e testes         | Tela de visualização da rotina, integração de horários, matérias e tarefas, testes e capturas de tela em `docs/telas/` | Rotina integrada e testes documentados         |
 
 > **Todos programam.** A divisão define quem acompanha e responde principalmente por cada parte, não quem trabalha sozinho.
 
@@ -147,7 +147,7 @@ A identidade visual será **jovem, simples e organizada**, utilizando elementos 
 | -------------------------------------- | --------------------------------------------------- |
 | Ana Beatriz + Ketsoanny + Ikalimony    | Matérias, tarefas, horários e armazenamento no Room |
 | Larissa                                | Integração das telas e navegação                    |
-| Estefani + toda a equipe               | Rotina integrada, testes e correções                |
+| Toda a equipe                          | Rotina integrada, testes e correções                |
 
 As partes podem ser feitas em paralelo, combinando antes os nomes das classes e os dados que cada tela vai receber.
 
@@ -161,7 +161,7 @@ Cada integrante cria **Issues** para suas tarefas e trabalha em uma **branch pr�
 | Ana Beatriz | `feat/cadastro-materias` |
 | Ketsoanny   | `feat/cadastro-tarefas`  |
 | Ikalimony   | `feat/horarios-estudo`   |
-| Estefani    | `feat/visualizar-rotina` |
+|  Larissa    | `feat/visualizar-rotina` |
 
 ### Riscos e planos B
 
@@ -207,8 +207,8 @@ O integrante responsável por cada funcionalidade deverá apresentar a implement
 | **M2 — PRD aprovado + telas rascunhadas**              | 30/09     | `PRD.md` + imagens em `docs/`                       | Todas                                                       |
 | **M3 — Funcionalidade base rodando**                   | 21/10     | Tela principal lista dados + 1 ação + `try/catch`   | Todas (14–18/10: finalizar telas principais e cadastros)    |
 | **M4 — Dados completos com Room e erros tratados**     | 11/11     | Commits da camada de dados                          | Ana, Ketsoanny e Ikalimony (22/10–11/11)                    |
-| **M5 — Identidade visual + `.apk` de release testado** | 25/11     | Ícone, cores e `.apk` testado por 2 pessoas de fora | Larissa e Estefani, com todas (12–25/11)                    |
-| **M6 — `.aab` + material de loja + `README.md`**       | 02/12     | Pasta `loja/` + `README.md` completo                | Ketsoanny e Estefani, com todas (26/11–02/12)               |
+| **M5 — Identidade visual + `.apk` de release testado** | 25/11     | Ícone, cores e `.apk` testado por 2 pessoas de fora | Larissa , com todas (12–25/11)                    |
+| **M6 — `.aab` + material de loja + `README.md`**       | 02/12     | Pasta `loja/` + `README.md` completo                | Ketsoanny e Larissa, com todas (26/11–02/12)               |
 | **Entrega e apresentação**                             | **10/12** | Tag `v1.0` no repositório                           | Todas (03–10/12: correções finais, tag, Release, apresentação) |
 
 ---

@@ -3,8 +3,8 @@
 |                         |                                                                            |
 | ----------------------- | -------------------------------------------------------------------------- |
 | **App**                 | Estudae                                                                    |
-| **Grupo**               | 6                                                                          |
-| **Autores**             | Ketsoanny Nathielly, Ana Beatriz Costa, Larissa Vitoria, Ikalímony Helissa e Estefani Maria
+| **Grupo**               | 4                                                                          |
+| **Autores**             | Ketsoanny Nathielly, Ana Beatriz Costa, Larissa Vitoria e Ikalímony Helissa 
 | **Versão do documento** | 1.0                                                                        |
 | **Última atualização**  | 30/09/2026                                                                 |
 | **Status**              | ( ) Rascunho    ( ) Em revisão    ( ) Aprovado                             |
@@ -132,7 +132,7 @@ Arquivos previstos:
 ```text
 docs/telas/01-principal.png
 docs/telas/02-materias.png
-docs/telas/03-cadastro-horario.png
+docs/telas/03-cadastro-rotinas.png
 docs/telas/04-cadastro-tarefa.png
 ```
 
@@ -305,7 +305,7 @@ O aplicativo não terá:
 | ------ | ----------------------------- | ------------------------------------------- | --------------------------------------------------- | --- |
 | **T1** | Abrir o app pela primeira vez | Instalar e abrir                            | Tela principal aparece com estado vazio explicado   |     |
 | **T2** | Cadastrar matéria             | Abrir matérias, preencher nome e salvar     | Matéria aparece na lista                            |     |
-| **T3** | Cadastrar horário             | Selecionar matéria, dia e horários e salvar | Horário aparece na rotina                           |     |
+| **T3** | Cadastrar rotinas             | Selecionar matéria, dia e horários e salvar | Horário aparece na rotina                           |     |
 | **T4** | Cadastrar tarefa              | Informar tarefa e matéria e salvar          | Tarefa aparece como pendente                        |     |
 | **T5** | Concluir tarefa               | Tocar na opção de conclusão                 | Tarefa aparece como concluída                       |     |
 | **T6** | Campo obrigatório vazio       | Tentar salvar sem preencher campo           | Mensagem de erro aparece e o app não fecha          |     |
@@ -329,8 +329,8 @@ O aplicativo não terá:
 | **M1 — Canvas + repositório**        | 16/09     | Grupo                      | Em andamento |
 | **M2 — PRD aprovado + telas**        | 30/09     | Grupo                      | Em andamento |
 | **M3 — Funcionalidade base**         | 21/10     | Ketsoanny + Ana            | Pendente     |
-| **M4 — Dados e erros tratados**      | 11/11     | Ana + Estefani + Ikalimony | Pendente     |
-| **M5 — Identidade + `.apk` testado** | 25/11     | Estefani + Ikalimony       | Pendente     |
+| **M4 — Dados e erros tratados**      | 11/11     | Ana + Ikalimony            | Pendente     |
+| **M5 — Identidade + `.apk` testado** | 25/11     | Larissa + Ikalimony        |  Pendente    |
 | **M6 — `.aab` + loja + README**      | 02/12     | Ketsoanny + grupo          | Pendente     |
 | **Entrega e apresentação**           | **10/12** | **Grupo**                  | Pendente     |
 
@@ -375,8 +375,8 @@ A IA poderá auxiliar na escrita, explicação, correção e organização do c�
 | ------------------------------------- | ------------------- |
 | **Telas e navegação (`ui/`)**         | Ketsoanny Nathielly + Larissa Vitória |
 | **Dados e Room (`data/` e `model/`)** | Ana Beatriz Costa   |
-| **Horários e integração da rotina**   | Estefani Maria      |
-| **Tarefas, testes e documentação**    | Ikalimony Helissa   |
+| **Horários e integração da rotina**   | Ketsoanny Nathielly  |
+| **Tarefas, testes e documentação**    | Ikalimony Helissa + Larissa Vitória  |
 
 > Todos os integrantes devem compreender o projeto inteiro o suficiente para realizar pequenas alterações e explicar as decisões tomadas pelo grupo.
 

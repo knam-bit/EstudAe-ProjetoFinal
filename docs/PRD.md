@@ -259,7 +259,7 @@ A análise dos três arquivos Kotlin confirmou a existência das quatro operaç�
 | `HorarioEstudoDao` | Implementado | Implementado | Implementado | Implementado |
 | `TarefaDao` | Implementado | Implementado | Implementado | Implementado |
 
-**Conclusão:** os três DAOs possuem métodos para inserir, consultar, atualizar e excluir registros. Essa conferência confirma a implementação dos métodos no código, mas não substitui os testes de funcionamento do aplicativo.
+**Conclusão:** Após a análise dos códigos, foi confirmado que os três DAOs (`MateriaDao`, `HorarioEstudoDao` e `TarefaDao`) possuem métodos implementados para inserir, listar, atualizar e excluir registros no banco de dados local Room. A conferência confirma a presença dessas operações no código-fonte, enquanto a validação do funcionamento depende da realização dos testes no aplicativo.
 ---
 
 ## 8. Arquitetura e tecnologias

@@ -34,7 +34,8 @@ fun TelaRotina(
     modifier: Modifier = Modifier
 ) {
 
-    // LISTA DE HORÁRIOS DO ROOM
+    // Fronteira: enquanto o banco de dados não retorna registros,
+// a lista começa vazia e é atualizada conforme os dados chegam.
 
     val horarios by dao.listarTodos()
         .collectAsState(initial = emptyList())
@@ -278,6 +279,8 @@ fun TelaRotina(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp),
+                // Fronteira: o botão só fica disponível quando matéria,
+// dia e horário possuem informações preenchidas.
                 enabled = materia.isNotBlank() &&
                         dia.isNotBlank() &&
                         horario.isNotBlank(),
@@ -326,7 +329,8 @@ fun TelaRotina(
             )
 
             Spacer(modifier = Modifier.height(16.dp))
-
+            // Fronteira: quando não existem horários cadastrados,
+// apresenta uma mensagem orientando o usuário a adicionar um.
             if (horarios.isEmpty()) {
 
                 Card(
@@ -486,7 +490,8 @@ fun TelaRotina(
         }
     }
 
-    // DIÁLOGO DE EXCLUSÃO
+    // Fronteira: o diálogo de exclusão só aparece quando
+// existe um horário selecionado para excluir.
 
     horarioExcluir?.let { item ->
 
@@ -515,6 +520,8 @@ fun TelaRotina(
                         scope.launch {
                             try {
                                 dao.excluir(item)
+                                // Fronteira: caso a exclusão falhe no banco de dados,
+// informa o usuário sem encerrar o fluxo da tela.
                             } catch (exception: Exception) {
                                 mensagemErro =
                                     "Não foi possível excluir o horário. Tente novamente."

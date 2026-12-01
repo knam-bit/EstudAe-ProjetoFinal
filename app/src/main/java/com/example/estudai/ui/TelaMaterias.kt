@@ -231,6 +231,8 @@ fun TelaMaterias(
 
             Button(
                 onClick = {
+                    // Fronteira: impede o cadastro quando o nome da matéria
+// ou do professor está vazio ou contém apenas espaços.
                     if (nome.isNotBlank() && professor.isNotBlank()) {
 
                         val materiaAtual = materiaEditando
@@ -315,7 +317,8 @@ fun TelaMaterias(
             )
 
             Spacer(modifier = Modifier.height(16.dp))
-
+    // Fronteira: quando ainda não existem matérias cadastradas,
+// apresenta uma mensagem orientando o usuário a adicionar uma.
             if (materias.isEmpty()) {
 
                 Card(
@@ -363,6 +366,9 @@ fun TelaMaterias(
                         .weight(1f),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
+
+                    // Fronteira: cada matéria utiliza seu próprio ID como chave,
+// evitando confusão entre itens durante atualizações e exclusões.
                     items(
                         items = materias,
                         key = { it.id }
@@ -433,7 +439,8 @@ fun TelaMaterias(
                                     TextButton(
                                         onClick = {
                                             aoExcluir(materia)
-
+                                            // Fronteira: se a matéria excluída estiver sendo editada,
+// cancela a edição e limpa os campos para evitar dados antigos.
                                             if (materiaEditando?.id == materia.id) {
                                                 materiaEditando = null
                                                 nome = ""

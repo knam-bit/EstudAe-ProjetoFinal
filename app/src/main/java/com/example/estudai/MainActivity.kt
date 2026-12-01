@@ -46,7 +46,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+// Fronteira: obtém a instância do banco de dados
+// para disponibilizar os DAOs utilizados pelo aplicativo.
         val database = AppDatabase.getDatabase(applicationContext)
 
         val materiaDao = database.materiaDao()
@@ -66,6 +67,9 @@ class MainActivity : ComponentActivity() {
 
                         aoInserirMateria = { materia ->
                             lifecycleScope.launch {
+
+                                // Fronteira: captura falhas durante a gravação da matéria
+// e informa o usuário sem encerrar o aplicativo.
                                 try {
                                     materiaDao.inserir(materia)
                                 } catch (exception: Exception) {
@@ -76,6 +80,9 @@ class MainActivity : ComponentActivity() {
 
                         aoExcluirMateria = { materia ->
                             lifecycleScope.launch {
+
+                                // Fronteira: trata possíveis falhas na exclusão
+// e apresenta uma mensagem ao usuário.
                                 try {
                                     materiaDao.excluir(materia)
                                 } catch (exception: Exception) {
@@ -86,6 +93,9 @@ class MainActivity : ComponentActivity() {
 
                         aoAtualizarMateria = { materia ->
                             lifecycleScope.launch {
+
+                                /// Fronteira: captura falhas na atualização dos dados
+// e evita que a exceção interrompa o fluxo da interface.
                                 try {
                                     materiaDao.atualizar(materia)
                                 } catch (exception: Exception) {
@@ -144,6 +154,8 @@ fun EstudaiApp(
                 .fillMaxSize()
                 .padding(padding)
         ) {
+            // Fronteira: direciona o usuário para a tela correspondente
+// à opção selecionada na navegação inferior.
             when (telaAtual) {
 
                 Tela.INICIO -> {

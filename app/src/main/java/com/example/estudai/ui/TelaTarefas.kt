@@ -43,6 +43,8 @@ fun TelaTarefas(
     var dataEntrega by remember { mutableStateOf("") }
     var tarefaExcluir by remember { mutableStateOf<Tarefa?>(null) }
 
+    // Fronteira: inicia uma nova consulta quando o DAO muda
+// ou quando o usuário solicita uma nova tentativa.
     LaunchedEffect(dao, tentativa) {
         carregando = true
         erro = null
@@ -51,6 +53,9 @@ fun TelaTarefas(
             .onStart {
                 carregando = true
             }
+
+            // Fronteira: captura falhas na consulta ao banco de dados
+// e apresenta uma mensagem em vez de interromper a tela.
             .catch { exception ->
                 erro = exception.message ?: "Erro ao carregar tarefas."
                 carregando = false
@@ -243,6 +248,8 @@ fun TelaTarefas(
 
                 Button(
                     onClick = {
+
+                        // Fronteira: impede o cadastro de tarefas sem título.
                         if (titulo.isNotBlank()) {
                             val novaTarefa = Tarefa(
                                 titulo = titulo.trim(),
@@ -286,6 +293,8 @@ fun TelaTarefas(
 
         Spacer(modifier = Modifier.height(10.dp))
 
+        // Fronteira: apresenta um estado específico para carregamento,
+// erro, lista vazia ou tarefas disponíveis.
         when {
             carregando -> {
                 Column(
@@ -347,6 +356,7 @@ fun TelaTarefas(
                 }
             }
 
+            // Fronteira: informa quando ainda não existem tarefas cadastradas.
             tarefas.isEmpty() -> {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -425,7 +435,7 @@ fun TelaTarefas(
                                         )
                                     }
                                 }
-
+                                // Fronteira: exibe a descrição somente quando ela foi preenchida.
                                 if (tarefa.descricao.isNotBlank()) {
                                     Text(
                                         text = tarefa.descricao,
@@ -436,7 +446,7 @@ fun TelaTarefas(
                                         )
                                     )
                                 }
-
+                                // Fronteira: exibe a data de entrega somente quando informada.
                                 if (tarefa.dataEntrega.isNotBlank()) {
                                     Text(
                                         text = "Entrega: ${tarefa.dataEntrega}",
@@ -474,6 +484,8 @@ fun TelaTarefas(
         }
     }
 
+    // Fronteira: só apresenta a confirmação quando existe
+// uma tarefa selecionada para exclusão.
     tarefaExcluir?.let { tarefa ->
         AlertDialog(
             onDismissRequest = {

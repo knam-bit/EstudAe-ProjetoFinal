@@ -8,9 +8,9 @@ As regras gerais de utilização estão documentadas no arquivo `AGENTS.md`.
 
 | Ferramenta | Para quê |
 |---|---|
-| Gemini (Android Studio / Agent Mode) | Auxílio na escrita e organização do código. |
-| ChatGPT | Auxílio na criação, organização, explicação e correção de código do aplicativo. |
-| Claude | Ferramenta disponível para auxiliar no desenvolvimento, quando utilizada. |
+| Gemini (Android Studio / Agent Mode) | Auxílio na escrita, organização e revisão do código durante o desenvolvimento do aplicativo. |
+| ChatGPT | Auxílio na criação, organização, explicação, revisão e correção de código, documentação e resolução de problemas do projeto. |
+| Claude | Auxílio na identificação e correção de erros, análise do código e revisão geral do projeto, incluindo a conferência com o Manual do Projeto Final. |
 
 ## 2. Como a equipe utiliza a IA
 
@@ -19,6 +19,9 @@ As regras gerais de utilização estão documentadas no arquivo `AGENTS.md`.
 - Cada alteração aceita deve ser registrada em um commit próprio, sempre que possível.
 - Nenhuma chave ou senha deve ser enviada para ferramentas de IA.
 - As alterações sugeridas pela IA precisam ser conferidas pela equipe antes de serem integradas ao projeto.
+- A equipe utiliza a IA como ferramenta de apoio, não como substituta do desenvolvimento e da tomada de decisões.
+- As respostas das ferramentas são analisadas e adaptadas à estrutura real do EstudAê.
+- Quando uma sugestão não corresponde à organização ou às necessidades do aplicativo, ela deve ser corrigida ou descartada.
 
 ## 3. Registro de uso de Inteligência Artificial
 
@@ -87,20 +90,64 @@ As regras gerais de utilização estão documentadas no arquivo `AGENTS.md`.
 | 27/11/2026 | Ketsoanny | Enviar as alterações do projeto para o GitHub. | Orientações para preparar o commit e executar git push na branch principal. | Enviei as alterações para o repositório remoto e confirmei a sincronização da branch main. | Sim | Verificar no Git |
 | 30/11/2026 | Ketsoanny | Organizar a divisão das atividades de conferência do projeto entre quatro integrantes. | Sugestão de divisão das tarefas para revisar o projeto conforme o manual, considerando a equipe atual. | Ajustei a divisão para quatro pessoas e corrigi a composição da equipe, considerando Larissa Vitoria no lugar de Estefani. | Não se aplica | Não se aplica |
 | 30/11/2026 | Ketsoanny | Revisar o registro de uso de IA para incluir as atividades realizadas durante a preparação da entrega. | Apoio para identificar, organizar e descrever as solicitações feitas à IA, os resultados obtidos e as ações realizadas pela equipe. | Ampliei o registro com as atividades de configuração do Release, assinatura, geração e organização do APK, evidências, documentação, Git e organização da revisão final. | Em revisão | Não se aplica |
-| 30/11/2026 | Ketsoanny | Conferir o repositório EstudAe comparando o código, as branches e a documentação com os requisitos do manual. | Relatório com os itens concluídos, pendências, problemas identificados e sugestões para organizar a entrega final. | Utilizamos o relatório para identificar tarefas pendentes, organizar as correções e planejar as atividades necessárias para a entrega de 10/12. | Parcial — revisão realizada; correções pendentes. | Não se aplica |
+| 30/11/2026 | Ketsoanny | Utilizar o Claude para revisar o projeto inteiro e conferir o código, as branches e a documentação com os requisitos do Manual do Projeto Final. | Análise geral do projeto, com identificação de itens concluídos, pendências, problemas e sugestões de correção. | Utilizamos a análise para identificar tarefas pendentes, organizar as correções e planejar as atividades necessárias para a entrega de 10/12. | Parcial — revisão realizada; correções pendentes. | Não se aplica |
 | 30/11/2026 | Ketsoanny | Organizar as pendências identificadas na revisão do projeto em uma checklist Markdown. | Checklist dividida em Git, código, documentação, testes, pasta da loja e entrega final. | Organizamos as atividades por etapas e sugerimos uma divisão de responsabilidades entre as integrantes. | Não se aplica | Não se aplica |
 
 ## 4. O que aprendemos
 
-Preencher ao final do M6, registrando a experiência de cada integrante.
+Durante o desenvolvimento do EstudAê, a equipe utilizou ferramentas de Inteligência Artificial para auxiliar na programação, na documentação, na organização do projeto e na identificação de erros. Entretanto, foi necessário revisar as respostas, adaptar sugestões e testar as alterações para garantir que funcionassem na estrutura real do aplicativo.
 
-A equipe deverá explicar:
+### O que a IA fez bem
 
-- O que a IA fez bem durante o desenvolvimento.
-- Quais sugestões da IA precisaram ser corrigidas ou rejeitadas.
-- Quais erros foram identificados durante a utilização da IA.
-- O que cada integrante aprendeu durante o projeto.
-- Quais atividades cada integrante consegue realizar sozinha, sem auxílio da IA.
+- Ajudou a explicar códigos e conceitos que ainda não conhecíamos.
+- Auxiliou na identificação de erros de programação e configuração.
+- Sugeriu formas de organizar arquivos, pacotes e componentes.
+- Ajudou a estruturar documentos, requisitos e registros do projeto.
+- Orientou a utilização do Git e do GitHub.
+- Ajudou a organizar as etapas de compilação e preparação da entrega.
+
+### Sugestões que precisaram ser corrigidas ou rejeitadas
+
+- Algumas sugestões de código não correspondiam aos parâmetros e às classes existentes no projeto.
+- Algumas orientações consideravam ferramentas ou estruturas que não eram utilizadas pela equipe.
+- Foi necessário adaptar códigos para manter a compatibilidade com Room, Jetpack Compose e a organização já existente.
+- Algumas respostas precisaram ser conferidas antes de serem aplicadas, pois uma sugestão da IA não significa que a funcionalidade esteja concluída.
+- A equipe precisou verificar os testes e a compilação antes de considerar uma alteração pronta.
+
+### O que cada integrante aprendeu
+
+**Larissa Vitoria da Silva — Telas, Jetpack Compose e navegação**
+
+Durante o desenvolvimento do EstudAê, aprendi a criar e organizar telas utilizando Jetpack Compose e Material 3, além de estruturar a navegação entre as diferentes partes do aplicativo. Também aprendi a integrar as telas ao MainActivity, padronizar a identidade visual e organizar os componentes da interface.
+
+Aprendi a trabalhar com o Android Studio, identificar e corrigir erros, acompanhar alterações pelo Git e GitHub e colaborar com a equipe por meio de branches e commits. Também desenvolvi mais autonomia para analisar sugestões da IA, adaptar os códigos à necessidade do projeto e testar as alterações antes de considerá-las concluídas.
+
+**Ana Beatriz — Banco de dados e gerenciamento de matérias**
+
+Durante o desenvolvimento do EstudAê, aprendi a trabalhar com Room, criar entidades e DAOs e realizar operações de inserção, consulta, atualização e exclusão de dados. Também desenvolvi conhecimentos sobre ViewModel, StateFlow e organização dos estados da interface.
+
+Aprendi a integrar o banco de dados com a interface, tratar diferentes situações da aplicação e verificar a compilação das alterações. Também compreendi a importância de proteger arquivos sensíveis e registrar as alterações realizadas no GitHub.
+
+**Ketsoanny — Organização, documentação e preparação da entrega**
+
+Durante o desenvolvimento do EstudAê, aprendi a organizar a documentação do projeto, elaborar requisitos, revisar o README e manter o registro de uso de Inteligência Artificial atualizado. Também desenvolvi conhecimentos sobre Git e GitHub, branches, commits e integração das alterações.
+
+Aprendi a preparar a versão de lançamento, gerar o APK Release, verificar a assinatura digital e organizar as evidências da entrega. Além disso, compreendi a importância de comparar o projeto com os requisitos do manual e conferir cada pendência antes da finalização.
+
+**Ikalimony Helissa Melo da Silva — Tarefas, horários e testes**
+
+Durante o desenvolvimento do EstudAê, aprendi a desenvolver e adaptar telas em Kotlin para as funcionalidades de tarefas e horários. Também aprendi a organizar componentes da interface e ajustar códigos para integrá-los à estrutura existente do aplicativo.
+
+Desenvolvi conhecimentos sobre testes, identificação de problemas e verificação do funcionamento das telas. Também compreendi a importância de adaptar as sugestões da IA e conferir se as funcionalidades realmente atendem às necessidades do projeto.
+
+### Atividades que conseguimos realizar com mais autonomia
+
+- **Larissa:** organizar telas, ajustar componentes visuais, trabalhar com navegação e acompanhar alterações no Git.
+- **Ana Beatriz:** trabalhar com entidades, DAOs, Room e estados da interface.
+- **Ketsoanny:** organizar documentação, conferir commits, preparar a versão de entrega e revisar pendências.
+- **Ikalimony:** desenvolver e adaptar telas, organizar funcionalidades de tarefas e horários e realizar testes.
+
+Essas habilidades foram desenvolvidas durante o projeto. A equipe reconhece que ainda pode precisar consultar documentações e buscar ajuda para resolver problemas mais complexos.
 
 ## 5. Mudança pequena feita sem IA (treino para 10/12)
 
@@ -120,4 +167,6 @@ Cada integrante deverá realizar uma pequena alteração no aplicativo sem utili
 - Atividades ainda não testadas devem permanecer identificadas como pendentes.
 - As sugestões geradas pela IA não significam que a implementação foi concluída.
 - Cada integrante é responsável por compreender e explicar as alterações realizadas em sua parte do projeto.
-- Este documento deverá ser atualizado até a entrega final do EstudAe.
+- O uso de Inteligência Artificial deve ser transparente e registrado.
+- A equipe deve conseguir explicar o funcionamento do aplicativo e as decisões tomadas durante o desenvolvimento.
+- Este documento deverá ser atualizado até a entrega final do EstudAê.

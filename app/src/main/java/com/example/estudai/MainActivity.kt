@@ -1,3 +1,4 @@
+
 package com.example.estudai
 
 import android.os.Bundle
@@ -19,6 +20,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.example.estudai.data.AppDatabase
 import com.example.estudai.data.HorarioEstudoDao
@@ -30,6 +33,7 @@ import com.example.estudai.ui.TelaMaterias
 import com.example.estudai.ui.TelaRotina
 import com.example.estudai.ui.TelaTarefas
 import com.example.estudai.ui.theme.EstudaiTheme
+import com.example.estudai.viewmodel.TarefaViewModel
 import kotlinx.coroutines.launch
 
 private enum class Tela(
@@ -54,6 +58,22 @@ class MainActivity : ComponentActivity() {
         val horarioDao = database.horarioEstudoDao()
         val tarefaDao = database.tarefaDao()
 
+        val tarefaViewModel = ViewModelProvider(
+            this,
+            object : ViewModelProvider.Factory {
+                override fun <T : ViewModel> create(
+                    modelClass: Class<T>
+                ): T {
+                    if (modelClass.isAssignableFrom(TarefaViewModel::class.java)) {
+                        @Suppress("UNCHECKED_CAST")
+                        return TarefaViewModel(tarefaDao) as T
+                    }
+
+                    throw IllegalArgumentException("ViewModel desconhecido")
+                }
+            }
+        )[TarefaViewModel::class.java]
+
         setContent {
             EstudaiTheme {
                 Surface(
@@ -64,6 +84,7 @@ class MainActivity : ComponentActivity() {
                         dao = materiaDao,
                         horarioDao = horarioDao,
                         tarefaDao = tarefaDao,
+                        tarefaViewModel = tarefaViewModel,
 
                         aoInserirMateria = { materia ->
                             lifecycleScope.launch {
@@ -73,7 +94,9 @@ class MainActivity : ComponentActivity() {
                                 try {
                                     materiaDao.inserir(materia)
                                 } catch (exception: Exception) {
-                                    mostrarErro("Não foi possível salvar a matéria. Tente novamente.")
+                                    mostrarErro(
+                                        "Não foi possível salvar a matéria. Tente novamente."
+                                    )
                                 }
                             }
                         },
@@ -86,7 +109,9 @@ class MainActivity : ComponentActivity() {
                                 try {
                                     materiaDao.excluir(materia)
                                 } catch (exception: Exception) {
-                                    mostrarErro("Não foi possível excluir a matéria. Tente novamente.")
+                                    mostrarErro(
+                                        "Não foi possível excluir a matéria. Tente novamente."
+                                    )
                                 }
                             }
                         },
@@ -99,7 +124,9 @@ class MainActivity : ComponentActivity() {
                                 try {
                                     materiaDao.atualizar(materia)
                                 } catch (exception: Exception) {
-                                    mostrarErro("Não foi possível atualizar a matéria. Tente novamente.")
+                                    mostrarErro(
+                                        "Não foi possível atualizar a matéria. Tente novamente."
+                                    )
                                 }
                             }
                         }
@@ -109,7 +136,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    // Mostra uma mensagem curta na parte de baixo da tela quando algo falha no banco.
     private fun mostrarErro(mensagem: String) {
         Toast.makeText(this, mensagem, Toast.LENGTH_LONG).show()
     }
@@ -120,6 +146,7 @@ fun EstudaiApp(
     dao: MateriaDao,
     horarioDao: HorarioEstudoDao,
     tarefaDao: TarefaDao,
+    tarefaViewModel: TarefaViewModel,
     aoInserirMateria: (Materia) -> Unit,
     aoExcluirMateria: (Materia) -> Unit,
     aoAtualizarMateria: (Materia) -> Unit
@@ -182,7 +209,8 @@ fun EstudaiApp(
 
                 Tela.TAREFAS -> {
                     TelaTarefas(
-                        dao = tarefaDao
+                        dao = tarefaDao,
+                        viewModel = tarefaViewModel
                     )
                 }
             }

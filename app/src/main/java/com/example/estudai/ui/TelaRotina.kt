@@ -18,8 +18,6 @@ import com.example.estudai.data.HorarioEstudo
 import com.example.estudai.data.HorarioEstudoDao
 import kotlinx.coroutines.launch
 
-// CORES DO ESTUDAÊ
-
 private val Bege = Color(0xFFF5F1E9)
 private val Marrom = Color(0xFF514238)
 private val Verde = Color(0xFF77856B)
@@ -33,32 +31,32 @@ fun TelaRotina(
     onVoltar: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-
-    // Fronteira: enquanto o banco de dados não retorna registros,
-// a lista começa vazia e é atualizada conforme os dados chegam.
-
-    val horarios by dao.listarTodos()
-        .collectAsState(initial = emptyList())
-
+    val horarios by dao.listarTodos().collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
-
-    // ESTADOS DOS CAMPOS
 
     var materia by remember { mutableStateOf("") }
     var dia by remember { mutableStateOf("") }
     var horario by remember { mutableStateOf("") }
 
-    // CONTROLE DE EXCLUSÃO
-
     var horarioExcluir by remember {
         mutableStateOf<HorarioEstudo?>(null)
     }
 
-    // MENSAGEM DE ERRO AO SALVAR OU EXCLUIR
-
     var mensagemErro by remember {
         mutableStateOf<String?>(null)
     }
+
+    val coresCampos = OutlinedTextFieldDefaults.colors(
+        focusedTextColor = Marrom,
+        unfocusedTextColor = Marrom,
+        focusedLabelColor = Verde,
+        unfocusedLabelColor = Marrom,
+        focusedBorderColor = Verde,
+        unfocusedBorderColor = Cinza,
+        cursorColor = Verde,
+        focusedPlaceholderColor = Cinza,
+        unfocusedPlaceholderColor = Cinza
+    )
 
     Scaffold(
         modifier = modifier,
@@ -74,7 +72,6 @@ fun TelaRotina(
                             letterSpacing = 3.sp,
                             color = Marrom
                         )
-
                         Text(
                             text = "Minha rotina",
                             fontSize = 20.sp,
@@ -85,10 +82,7 @@ fun TelaRotina(
                 },
                 navigationIcon = {
                     TextButton(onClick = onVoltar) {
-                        Text(
-                            text = "Voltar",
-                            color = Verde
-                        )
+                        Text("Voltar", color = Verde)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -97,7 +91,6 @@ fun TelaRotina(
             )
         }
     ) { padding ->
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -106,10 +99,7 @@ fun TelaRotina(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp)
         ) {
-
             Spacer(modifier = Modifier.height(20.dp))
-
-            // TÍTULO
 
             Text(
                 text = "Minha rotina 🗓️",
@@ -129,8 +119,6 @@ fun TelaRotina(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // CARD PRINCIPAL
-
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
@@ -141,7 +129,6 @@ fun TelaRotina(
                 Column(
                     modifier = Modifier.padding(22.dp)
                 ) {
-
                     Text(
                         text = "SUA ORGANIZAÇÃO COMEÇA AQUI",
                         fontSize = 10.sp,
@@ -180,8 +167,6 @@ fun TelaRotina(
 
             Spacer(modifier = Modifier.height(28.dp))
 
-            // CADASTRO DE HORÁRIOS
-
             Text(
                 text = "Adicionar horário",
                 fontSize = 20.sp,
@@ -202,16 +187,16 @@ fun TelaRotina(
             OutlinedTextField(
                 value = materia,
                 onValueChange = { materia = it },
-                label = { Text("Matéria") },
-                placeholder = { Text("Ex.: Matemática") },
+                label = {
+                    Text("Matéria", color = Marrom)
+                },
+                placeholder = {
+                    Text("Ex.: Matemática")
+                },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 shape = RoundedCornerShape(14.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Verde,
-                    focusedLabelColor = Verde,
-                    cursorColor = Verde
-                )
+                colors = coresCampos
             )
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -219,16 +204,16 @@ fun TelaRotina(
             OutlinedTextField(
                 value = dia,
                 onValueChange = { dia = it },
-                label = { Text("Dia da semana") },
-                placeholder = { Text("Ex.: Segunda-feira") },
+                label = {
+                    Text("Dia da semana", color = Marrom)
+                },
+                placeholder = {
+                    Text("Ex.: Segunda-feira")
+                },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 shape = RoundedCornerShape(14.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Verde,
-                    focusedLabelColor = Verde,
-                    cursorColor = Verde
-                )
+                colors = coresCampos
             )
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -236,26 +221,23 @@ fun TelaRotina(
             OutlinedTextField(
                 value = horario,
                 onValueChange = { horario = it },
-                label = { Text("Horário de estudo") },
-                placeholder = { Text("Ex.: 14:00 às 15:00") },
+                label = {
+                    Text("Horário de estudo", color = Marrom)
+                },
+                placeholder = {
+                    Text("Ex.: 14:00 às 15:00")
+                },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 shape = RoundedCornerShape(14.dp),
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = Verde,
-                    focusedLabelColor = Verde,
-                    cursorColor = Verde
-                )
+                colors = coresCampos
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // BOTÃO CADASTRAR
-
             Button(
                 onClick = {
                     scope.launch {
-
                         val novoHorario = HorarioEstudo(
                             materia = materia.trim(),
                             dia = dia.trim(),
@@ -279,8 +261,6 @@ fun TelaRotina(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(52.dp),
-                // Fronteira: o botão só fica disponível quando matéria,
-// dia e horário possuem informações preenchidas.
                 enabled = materia.isNotBlank() &&
                         dia.isNotBlank() &&
                         horario.isNotBlank(),
@@ -297,8 +277,6 @@ fun TelaRotina(
                 )
             }
 
-            // EXIBE ERRO AO SALVAR OU EXCLUIR
-
             if (mensagemErro != null) {
                 Spacer(modifier = Modifier.height(8.dp))
 
@@ -310,8 +288,6 @@ fun TelaRotina(
             }
 
             Spacer(modifier = Modifier.height(28.dp))
-
-            // LISTA DE HORÁRIOS
 
             Text(
                 text = "Meus horários",
@@ -329,10 +305,8 @@ fun TelaRotina(
             )
 
             Spacer(modifier = Modifier.height(16.dp))
-            // Fronteira: quando não existem horários cadastrados,
-// apresenta uma mensagem orientando o usuário a adicionar um.
-            if (horarios.isEmpty()) {
 
+            if (horarios.isEmpty()) {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp),
@@ -340,14 +314,12 @@ fun TelaRotina(
                         containerColor = Branco
                     )
                 ) {
-
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(24.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-
                         Text(
                             text = "🗓️",
                             fontSize = 32.sp
@@ -371,11 +343,8 @@ fun TelaRotina(
                         )
                     }
                 }
-
             } else {
-
                 horarios.forEach { item ->
-
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -385,14 +354,12 @@ fun TelaRotina(
                             containerColor = Branco
                         )
                     ) {
-
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(18.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-
                             Surface(
                                 shape = RoundedCornerShape(14.dp),
                                 color = Color(0xFFE7E9DE)
@@ -409,7 +376,6 @@ fun TelaRotina(
                             Column(
                                 modifier = Modifier.weight(1f)
                             ) {
-
                                 Text(
                                     text = item.materia,
                                     fontSize = 16.sp,
@@ -450,19 +416,15 @@ fun TelaRotina(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            // FRASE FINAL
-
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 color = Color(0xFFE7E9DE)
             ) {
-
                 Column(
                     modifier = Modifier.padding(20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-
                     Text(
                         text = "✦",
                         fontSize = 22.sp,
@@ -490,11 +452,7 @@ fun TelaRotina(
         }
     }
 
-    // Fronteira: o diálogo de exclusão só aparece quando
-// existe um horário selecionado para excluir.
-
     horarioExcluir?.let { item ->
-
         AlertDialog(
             onDismissRequest = {
                 horarioExcluir = null
@@ -514,14 +472,11 @@ fun TelaRotina(
                 )
             },
             confirmButton = {
-
                 TextButton(
                     onClick = {
                         scope.launch {
                             try {
                                 dao.excluir(item)
-                                // Fronteira: caso a exclusão falhe no banco de dados,
-// informa o usuário sem encerrar o fluxo da tela.
                             } catch (exception: Exception) {
                                 mensagemErro =
                                     "Não foi possível excluir o horário. Tente novamente."
@@ -537,7 +492,6 @@ fun TelaRotina(
                 }
             },
             dismissButton = {
-
                 TextButton(
                     onClick = {
                         horarioExcluir = null
@@ -552,4 +506,3 @@ fun TelaRotina(
         )
     }
 }
-

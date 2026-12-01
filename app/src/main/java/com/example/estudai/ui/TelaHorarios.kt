@@ -10,6 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -26,6 +27,12 @@ private val diasDaSemana = listOf(
     "Sábado",
     "Domingo"
 )
+
+private val BegeHorarios = Color(0xFFF5F1E9)
+private val MarromHorarios = Color(0xFF514238)
+private val VerdeHorarios = Color(0xFF77856B)
+private val BrancoHorarios = Color(0xFFFFFEFC)
+private val CinzaHorarios = Color(0xFF827B72)
 
 @Composable
 fun TelaHorarios(
@@ -47,10 +54,27 @@ fun TelaHorarios(
 
     var menuMateriasAberto by remember { mutableStateOf(false) }
     var menuDiasAberto by remember { mutableStateOf(false) }
+
     var horarioEmEdicao by remember {
         mutableStateOf<HorarioEstudo?>(null)
     }
+
     var erro by remember { mutableStateOf("") }
+
+    val coresCampos = OutlinedTextFieldDefaults.colors(
+        focusedTextColor = MarromHorarios,
+        unfocusedTextColor = MarromHorarios,
+        focusedLabelColor = VerdeHorarios,
+        unfocusedLabelColor = MarromHorarios,
+        focusedBorderColor = VerdeHorarios,
+        unfocusedBorderColor = CinzaHorarios,
+        cursorColor = VerdeHorarios,
+        focusedPlaceholderColor = CinzaHorarios,
+        unfocusedPlaceholderColor = CinzaHorarios,
+        disabledTextColor = CinzaHorarios,
+        disabledLabelColor = CinzaHorarios,
+        disabledBorderColor = CinzaHorarios
+    )
 
     Column(
         modifier = Modifier
@@ -60,7 +84,8 @@ fun TelaHorarios(
         Text(
             text = "Horários de estudo",
             style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            color = MarromHorarios
         )
 
         Spacer(Modifier.height(4.dp))
@@ -68,7 +93,7 @@ fun TelaHorarios(
         Text(
             text = "Cadastre e organize seus horários de estudo.",
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = CinzaHorarios
         )
 
         Spacer(Modifier.height(20.dp))
@@ -79,13 +104,21 @@ fun TelaHorarios(
                 onValueChange = {},
                 readOnly = true,
                 enabled = materias.isNotEmpty(),
-                label = { Text("Matéria") },
-                placeholder = { Text("Selecione uma matéria") },
+                label = {
+                    Text("Matéria", color = MarromHorarios)
+                },
+                placeholder = {
+                    Text("Selecione uma matéria")
+                },
                 trailingIcon = {
-                    Text(if (menuMateriasAberto) "▲" else "▼")
+                    Text(
+                        if (menuMateriasAberto) "▲" else "▼",
+                        color = MarromHorarios
+                    )
                 },
                 modifier = Modifier.fillMaxWidth(),
-                singleLine = true
+                singleLine = true,
+                colors = coresCampos
             )
 
             Box(
@@ -98,11 +131,15 @@ fun TelaHorarios(
 
             DropdownMenu(
                 expanded = menuMateriasAberto,
-                onDismissRequest = { menuMateriasAberto = false }
+                onDismissRequest = {
+                    menuMateriasAberto = false
+                }
             ) {
                 materias.forEach { materia ->
                     DropdownMenuItem(
-                        text = { Text(materia.nome) },
+                        text = {
+                            Text(materia.nome, color = MarromHorarios)
+                        },
                         onClick = {
                             materiaSelecionada = materia.nome
                             menuMateriasAberto = false
@@ -112,12 +149,11 @@ fun TelaHorarios(
                 }
             }
         }
-        // Fronteira: quando não existem matérias cadastradas,
-// o usuário não pode criar um horário de estudo.
+
         if (materias.isEmpty()) {
             Text(
                 text = "Cadastre uma matéria na aba Matérias antes de criar um horário.",
-                color = MaterialTheme.colorScheme.error,
+                color = Color(0xFF9B5148),
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.padding(top = 4.dp)
             )
@@ -130,13 +166,21 @@ fun TelaHorarios(
                 value = diaSelecionado,
                 onValueChange = {},
                 readOnly = true,
-                label = { Text("Dia da semana") },
-                placeholder = { Text("Selecione o dia") },
+                label = {
+                    Text("Dia da semana", color = MarromHorarios)
+                },
+                placeholder = {
+                    Text("Selecione o dia")
+                },
                 trailingIcon = {
-                    Text(if (menuDiasAberto) "▲" else "▼")
+                    Text(
+                        if (menuDiasAberto) "▲" else "▼",
+                        color = MarromHorarios
+                    )
                 },
                 modifier = Modifier.fillMaxWidth(),
-                singleLine = true
+                singleLine = true,
+                colors = coresCampos
             )
 
             Box(
@@ -149,11 +193,15 @@ fun TelaHorarios(
 
             DropdownMenu(
                 expanded = menuDiasAberto,
-                onDismissRequest = { menuDiasAberto = false }
+                onDismissRequest = {
+                    menuDiasAberto = false
+                }
             ) {
                 diasDaSemana.forEach { dia ->
                     DropdownMenuItem(
-                        text = { Text(dia) },
+                        text = {
+                            Text(dia, color = MarromHorarios)
+                        },
                         onClick = {
                             diaSelecionado = dia
                             menuDiasAberto = false
@@ -172,13 +220,19 @@ fun TelaHorarios(
                 horarioTexto = it
                 erro = ""
             },
-            label = { Text("Horário") },
-            placeholder = { Text("Ex.: 14:30") },
+            label = {
+                Text("Horário", color = MarromHorarios)
+            },
+            placeholder = {
+                Text("Ex.: 14:30")
+            },
             modifier = Modifier.fillMaxWidth(),
             singleLine = true,
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Text
-            )
+            ),
+            shape = MaterialTheme.shapes.small,
+            colors = coresCampos
         )
 
         Spacer(Modifier.height(6.dp))
@@ -186,14 +240,14 @@ fun TelaHorarios(
         Text(
             text = "Use o formato de 24 horas: 08:00, 14:30 ou 19:00.",
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = CinzaHorarios
         )
 
         if (erro.isNotBlank()) {
             Spacer(Modifier.height(6.dp))
             Text(
                 text = erro,
-                color = MaterialTheme.colorScheme.error,
+                color = Color(0xFF9B5148),
                 style = MaterialTheme.typography.bodySmall
             )
         }
@@ -202,14 +256,10 @@ fun TelaHorarios(
 
         Button(
             onClick = {
-                // Fronteira: aceita horários entre 00:00 e 23:59.
-// Valores como 24:00, 12:60 e formatos incompletos são inválidos.
                 val horarioValido = Regex(
                     "^([01]\\d|2[0-3]):[0-5]\\d$"
                 ).matches(horarioTexto.trim())
 
-                // Fronteira: impede o cadastro quando algum campo obrigatório
-// está vazio ou não foi selecionado.
                 when {
                     materiaSelecionada.isBlank() -> {
                         erro = if (materias.isEmpty()) {
@@ -254,7 +304,11 @@ fun TelaHorarios(
                 }
             },
             modifier = Modifier.fillMaxWidth(),
-            enabled = materias.isNotEmpty()
+            enabled = materias.isNotEmpty(),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MarromHorarios,
+                contentColor = BrancoHorarios
+            )
         ) {
             Text(
                 if (horarioEmEdicao == null) {
@@ -276,7 +330,7 @@ fun TelaHorarios(
                 },
                 modifier = Modifier.align(Alignment.End)
             ) {
-                Text("Cancelar edição")
+                Text("Cancelar edição", color = MarromHorarios)
             }
         }
 
@@ -285,12 +339,12 @@ fun TelaHorarios(
         Text(
             text = "Meus horários (${horarios.size})",
             style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
+            color = MarromHorarios
         )
 
         Spacer(Modifier.height(8.dp))
-    // Fronteira: quando não existem horários cadastrados,
-    // apresenta uma mensagem em vez de uma lista vazia.
+
         if (horarios.isEmpty()) {
             Box(
                 modifier = Modifier
@@ -301,7 +355,7 @@ fun TelaHorarios(
                 Text(
                     text = "Nenhum horário cadastrado ainda.",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    color = CinzaHorarios
                 )
             }
         } else {
@@ -315,25 +369,34 @@ fun TelaHorarios(
                     items = horarios,
                     key = { it.id }
                 ) { item ->
-                    Card(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(14.dp)) {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(
+                            containerColor = BrancoHorarios
+                        )
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(14.dp)
+                        ) {
                             Text(
                                 text = item.materia,
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.Bold,
+                                color = MarromHorarios
                             )
 
                             Spacer(Modifier.height(4.dp))
 
                             Text(
                                 text = item.dia,
-                                style = MaterialTheme.typography.bodyMedium
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = CinzaHorarios
                             )
 
                             Text(
                                 text = item.horario,
                                 style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.primary,
+                                color = VerdeHorarios,
                                 fontWeight = FontWeight.SemiBold
                             )
 
@@ -352,7 +415,7 @@ fun TelaHorarios(
                                         erro = ""
                                     }
                                 ) {
-                                    Text("Editar")
+                                    Text("Editar", color = VerdeHorarios)
                                 }
 
                                 TextButton(
@@ -370,7 +433,7 @@ fun TelaHorarios(
                                 ) {
                                     Text(
                                         text = "Excluir",
-                                        color = MaterialTheme.colorScheme.error
+                                        color = Color(0xFF9B5148)
                                     )
                                 }
                             }

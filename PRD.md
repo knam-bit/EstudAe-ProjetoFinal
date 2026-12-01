@@ -6,8 +6,8 @@
 | **Grupo**               | 4                                                                          |
 | **Autores**             | Ketsoanny Nathielly, Ana Beatriz Costa, Larissa Vitoria e Ikalímony Helissa 
 | **Versão do documento** | 1.0                                                                        |
-| **Última atualização**  | 30/09/2026                                                                 |
-| **Status**              | ( ) Rascunho    ( ) Em revisão    ( ) Aprovado                             |
+| **Última atualização**  | 01/12/2026                                                                 |
+| **Status**              | ( ) Rascunho    ( ) Em revisão    (x) Aprovado                             |
 
 ---
 
@@ -146,37 +146,39 @@ O Estudae utilizará o **Room Database** para armazenar os dados localmente no d
 
 ### Entidades principais
 
-#### `Subject`
+#### `MATERIA`
 
 Representa uma matéria cadastrada.
 
 | Campo  | Tipo   | Obrigatório | Observação                 |
 | ------ | ------ | ----------- | -------------------------- |
-| `id`   | Long   | Sim         | Chave primária, autogerada |
-| `name` | String | Sim         | Nome da matéria            |
+| `id`   | Int   | Sim         | Chave primária, autogerada |
+| `nome` | String | Sim         | Nome da matéria            |
+| `professor` | String | Sim         | Nome do professor.           |
+| `descricao` | String |Não     | Nome da matéria            |
 
-#### `StudySchedule`
+#### `HorarioEstudo`
 
 Representa um horário de estudo.
 
 | Campo       | Tipo   | Obrigatório | Observação                 |
 | ----------- | ------ | ----------- | -------------------------- |
-| `id`        | Long   | Sim         | Chave primária, autogerada |
-| `subjectId` | Long   | Sim         | Identifica a matéria       |
-| `dayOfWeek` | String | Sim         | Dia da semana              |
-| `startTime` | String | Sim         | Horário inicial            |
-| `endTime`   | String | Sim         | Horário final              |
+| `id`        | Int  | Sim         | Chave primária, autogerada |
+| `materia`   | String | Sim         | Nome da matéria relacionada ao horário.       |
+| `dia` | String | Sim         | Dia da semana              |
+| `horario`   | String | Sim         | Horário de estudo.           |
 
-#### `StudyTask`
+#### `tarefas`
 
 Representa uma tarefa de estudo.
 
 | Campo         | Tipo    | Obrigatório | Observação                 |
 | ------------- | ------- | ----------- | -------------------------- |
-| `id`          | Long    | Sim         | Chave primária, autogerada |
-| `subjectId`   | Long    | Sim         | Matéria relacionada        |
-| `description` | String  | Sim         | Descrição da tarefa        |
-| `completed`   | Boolean | Sim         | Indica se foi concluída    |
+| `id`          | Int   | Sim         | Chave primária, autogerada |
+| `titulo`        |  String | Sim         |Título da tarefa.          |
+| `descricao` | String  | nao      | Descrição da tarefa, com valor padrão vazio.         |
+| `dataEntrega`   |  String | Não       |Data de entrega, com valor padrão vazio.  |
+| `concluida`   |  Boolean | Sim     |ndica se a tarefa foi concluída. Valor inicial: false.  |
 
 ### Operações necessárias
 
@@ -189,15 +191,15 @@ Representa uma tarefa de estudo.
 
 * [x] Inserir
 * [x] Listar
-* [ ] Atualizar
-* [ ] Excluir
+* [x] Atualizar
+* [x]Excluir
 
 **Tarefas:**
 
 * [x] Inserir
 * [x] Listar
 * [x] Atualizar status
-* [ ] Excluir
+* [x] Excluir
 
 > Exclusão não será prioridade da versão inicial para manter o escopo controlado.
 
@@ -212,7 +214,7 @@ Responsável pelo gerenciamento dos registros da tabela `materias`.
 | Operação | Método | Anotação | Descrição |
 |---|---|---|---|
 | Inserir | `inserir(materia)` | `@Insert` | Cadastra uma nova matéria. |
-| Listar | `listarTodas()` | `@Query` | Consulta todas as matérias, organizadas em ordem alfabética pelo nome. |
+| Listar | `listarTodas()` | `@Query` | Consulta todas as matérias, organizadas em ordem alfabética pelo nome.Retorna Flow<List<Materia>>. |
 | Atualizar | `atualizar(materia)` | `@Update` | Atualiza os dados de uma matéria. |
 | Excluir | `excluir(materia)` | `@Delete` | Exclui uma matéria. |
 
@@ -223,7 +225,7 @@ Responsável pelo gerenciamento dos registros da tabela `horarios_estudo`.
 | Operação | Método | Anotação | Descrição |
 |---|---|---|---|
 | Inserir | `inserir(horario)` | `@Insert` | Cadastra um novo horário de estudo. |
-| Listar | `listarTodos()` | `@Query` | Consulta os horários, organizando os dias da semana de segunda-feira a domingo e os horários em ordem crescente. |
+| Listar | `listarTodos()` | `@Query` | Consulta os horários, organizando os dias da semana de segunda-feira a domingo e os horários em ordem crescente.Retorna Flow<List<HorarioEstudo>>. |
 | Atualizar | `atualizar(horario)` | `@Update` | Atualiza os dados de um horário. |
 | Excluir | `excluir(horario)` | `@Delete` | Exclui um horário. |
 
@@ -266,35 +268,63 @@ Conclusão: Os três DAOs (MateriaDao, HorarioEstudoDao e TarefaDao) possuem mé
 
 | Item                         | Escolha                     |
 | ---------------------------- | --------------------------- |
-| **Linguagem**                | Kotlin                      |
+| **Linguagem**                | Kotlin 2.2.10               |
+| **Android Gradle Plugin**    | 8.13.2               |
 | **Interface**                | Jetpack Compose             |
+| **Compose BOM**                | 2025.10.01             |
 | **Design**                   | Material 3                  |
-| **Navegação**                | Navigation Compose          |
+| **Navegação**                | Navegação manual com Jetpack Compose (NavigationBar, NavigationBarItem e gerenciamento de estado)           |
+| **Dependência Navigation Compose**| Declarada no Gradle, versão 2.9.5|
 | **Persistência**             | Room                        |
 | **Processamento assíncrono** | Coroutines + Flow           |
 | **Processador Room**         | KSP                         |
-| **Rede**                     | Não utilizada na versão 1.0 |
+| **Core KTX**                 | 1.17.0                       |
+| **Lifecycle Runtime KTX**    | 2.9.4                    |
+| **Activity Compose**                 | 1.13.0                       |
+| **Rede**                     | Não utilizada na versão  0.9-beta |
 | **Injeção de dependência**   | Não utilizada               |
 | **minSdk / targetSdk**       | 24 / 36                     |
-
+| **Compile SDK**              |  36                     |
+| **Java / JVM Target**              |  11/11                  |
+| **Version Code / Version Name**              |  3/0.9-beta                |
 ### Organização de pastas
 
+O projeto está organizado no pacote principal com.example.estudai, dividido em duas áreas principais: data, responsável pelos dados e pelo banco local, e ui, responsável pelas interfaces e elementos visuais.
 ```text
 app/src/main/java/br/edu/ifpe/estudae/
 ├── data/
-│   ├── local/
-│   ├── remote/
-│   └── repository/
-│
-├── model/
+├── AppDatabase.kt
+│   ├── HorarioEstudo.kt
+│   ├── HorarioEstudoDao.kt
+│   ├── Materia.kt
+│   ├── MateriaDao.kt
+│   ├── Tarefa.kt
+│   └── TarefaDao.kt
 │
 ├── ui/
 │   ├── theme/
-│   ├── navigation/
-│   └── features/
+│   ├── HorarioUiState.kt
+│   ├── MateriaUiState.kt
+│   ├── RotinaUiState.kt
+│   ├── TarefaUiState.kt
+│   ├── TelaHorarios.kt
+│   ├── TelaInicial.kt
+│   ├── TelaMaterias.kt
+│   ├── TelaRotina.kt
+│   ├── TelaTarefas.kt
+│   └── UiState.kt
 │
 └── MainActivity.kt
-```
+
+Navegação entre telas
+
+A navegação do aplicativo é implementada na MainActivity.kt, por meio de componentes do Jetpack Compose.
+
+O aplicativo utiliza uma barra de navegação inferior (NavigationBar), com quatro opções: Início, Matérias, Rotina e Tarefas.
+
+O controle da tela selecionada é realizado utilizando remember e mutableStateOf. A exibição do conteúdo correspondente acontece por meio de uma estrutura condicional when.
+
+Embora a dependência Navigation Compose esteja declarada no Gradle, a navegação apresentada na MainActivity.kt utiliza o gerenciamento manual de estado.
 
 ### Tecnologias que não serão utilizadas
 
@@ -374,10 +404,10 @@ O aplicativo não terá:
 
 **Testado em:**
 
-* Aparelho 1: ______________________________
-* Android: _________________________________
-* Aparelho 2: ______________________________
-* Android: _________________________________
+* Aparelho 1: ________Sabrina______________________
+* Android: _______________A16 SAMSUNG__________________
+* Aparelho 2: _________MARIA_____________________
+* Android: ______________SAMSUNG S20 FE___________________
 
 ---
 
@@ -385,12 +415,12 @@ O aplicativo não terá:
 
 | Marco                                | Prazo     | Responsável                | Status       |
 | ------------------------------------ | --------- | -------------------------- | ------------ |
-| **M1 — Canvas + repositório**        | 16/09     | Grupo                      | Em andamento |
-| **M2 — PRD aprovado + telas**        | 30/09     | Grupo                      | Em andamento |
-| **M3 — Funcionalidade base**         | 21/10     | Ketsoanny + Ana            | Pendente     |
-| **M4 — Dados e erros tratados**      | 11/11     | Ana + Ikalimony            | Pendente     |
-| **M5 — Identidade + `.apk` testado** | 25/11     | Larissa + Ikalimony        |  Pendente    |
-| **M6 — `.aab` + loja + README**      | 02/12     | Ketsoanny + grupo          | Pendente     |
+| **M1 — Canvas + repositório**        | 16/09     | Grupo                      | Concluido    |
+| **M2 — PRD aprovado + telas**        | 30/09     | Grupo                      | Concluido |
+| **M3 — Funcionalidade base**         | 21/10     | Ketsoanny + Ana            | Concluido     |
+| **M4 — Dados e erros tratados**      | 11/11     | Ana + Ikalimony            | Concluido   |
+| **M5 — Identidade + `.apk` testado** | 25/11     | Larissa + Ikalimony        | Concluido   |
+| **M6 — `.aab` + loja + README**      | 02/12     | Ketsoanny + grupo          |Concluido     |
 | **Entrega e apresentação**           | **10/12** | **Grupo**                  | Pendente     |
 
 ---

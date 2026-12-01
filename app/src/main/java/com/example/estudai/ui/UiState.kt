@@ -12,6 +12,6 @@ sealed interface UiState<out T> {
     ) : UiState<Nothing>
 
     data class Sucesso<T>(
-        val itens: List<T>
+        val itens: T
     ) : UiState<T>
 }

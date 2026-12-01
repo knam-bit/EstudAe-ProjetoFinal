@@ -15,9 +15,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.estudai.data.Tarefa
-import com.example.estudai.data.TarefaDao
 import com.example.estudai.viewmodel.TarefaViewModel
-import kotlinx.coroutines.launch
 
 private val BegeTarefas = Color(0xFFF5F1E9)
 private val MarromTarefas = Color(0xFF514238)
@@ -27,19 +25,17 @@ private val CinzaTarefas = Color(0xFF827B72)
 
 @Composable
 fun TelaTarefas(
-    dao: TarefaDao,
     viewModel: TarefaViewModel,
     modifier: Modifier = Modifier
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val scope = rememberCoroutineScope()
 
     var titulo by remember { mutableStateOf("") }
     var descricao by remember { mutableStateOf("") }
     var dataEntrega by remember { mutableStateOf("") }
     var tarefaExcluir by remember { mutableStateOf<Tarefa?>(null) }
 
-    val tarefas = when (val estado = uiState) {
+    val tarefas: List<Tarefa> = when (val estado = uiState) {
         is UiState.Sucesso -> estado.itens
         else -> emptyList()
     }
@@ -54,99 +50,40 @@ fun TelaTarefas(
             .padding(16.dp)
     ) {
         Text(
-            text = "ESTUDAÊ",
+            "ESTUDAÊ",
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold,
             color = VerdeTarefas,
             letterSpacing = 2.sp
         )
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(Modifier.height(6.dp))
 
         Text(
-            text = "Minhas tarefas",
+            "Minhas tarefas",
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold,
             color = MarromTarefas
         )
 
         Text(
-            text = "Organize suas atividades e acompanhe seu progresso.",
+            "Organize suas atividades e acompanhe seu progresso.",
             fontSize = 14.sp,
             color = CinzaTarefas
         )
 
-        Spacer(modifier = Modifier.height(18.dp))
+        Spacer(Modifier.height(18.dp))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Card(
-                modifier = Modifier.weight(1f),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = BrancoTarefas
-                )
-            ) {
-                Column(
-                    modifier = Modifier.padding(12.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text("Total", color = CinzaTarefas, fontSize = 12.sp)
-                    Text(
-                        tarefas.size.toString(),
-                        color = MarromTarefas,
-                        fontSize = 23.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
-
-            Card(
-                modifier = Modifier.weight(1f),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = BrancoTarefas
-                )
-            ) {
-                Column(
-                    modifier = Modifier.padding(12.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text("Pendentes", color = CinzaTarefas, fontSize = 12.sp)
-                    Text(
-                        pendentes.toString(),
-                        color = VerdeTarefas,
-                        fontSize = 23.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
-
-            Card(
-                modifier = Modifier.weight(1f),
-                shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = BrancoTarefas
-                )
-            ) {
-                Column(
-                    modifier = Modifier.padding(12.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text("Concluídas", color = CinzaTarefas, fontSize = 12.sp)
-                    Text(
-                        concluidas.toString(),
-                        color = VerdeTarefas,
-                        fontSize = 23.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
+            ResumoTarefa("Total", tarefas.size)
+            ResumoTarefa("Pendentes", pendentes)
+            ResumoTarefa("Concluídas", concluidas)
         }
 
-        Spacer(modifier = Modifier.height(18.dp))
+        Spacer(Modifier.height(18.dp))
 
         Card(
             modifier = Modifier.fillMaxWidth(),
@@ -155,15 +92,15 @@ fun TelaTarefas(
                 containerColor = BrancoTarefas
             )
         ) {
-            Column(modifier = Modifier.padding(16.dp)) {
+            Column(Modifier.padding(16.dp)) {
                 Text(
-                    text = "Adicionar tarefa",
+                    "Adicionar tarefa",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     color = MarromTarefas
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(Modifier.height(12.dp))
 
                 OutlinedTextField(
                     value = titulo,
@@ -173,7 +110,7 @@ fun TelaTarefas(
                     singleLine = true
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(Modifier.height(8.dp))
 
                 OutlinedTextField(
                     value = descricao,
@@ -182,7 +119,7 @@ fun TelaTarefas(
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(Modifier.height(8.dp))
 
                 OutlinedTextField(
                     value = dataEntrega,
@@ -192,7 +129,7 @@ fun TelaTarefas(
                     singleLine = true
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(Modifier.height(12.dp))
 
                 Button(
                     onClick = {
@@ -204,13 +141,7 @@ fun TelaTarefas(
                                 concluida = false
                             )
 
-                            scope.launch {
-                                try {
-                                    dao.inserir(novaTarefa)
-                                } catch (_: Exception) {
-                                    viewModel.carregarTarefas()
-                                }
-                            }
+                            viewModel.inserirTarefa(novaTarefa)
 
                             titulo = ""
                             descricao = ""
@@ -223,21 +154,24 @@ fun TelaTarefas(
                         containerColor = VerdeTarefas
                     )
                 ) {
-                    Text("Cadastrar tarefa", fontWeight = FontWeight.Bold)
+                    Text(
+                        "Cadastrar tarefa",
+                        fontWeight = FontWeight.Bold
+                    )
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height(18.dp))
+        Spacer(Modifier.height(18.dp))
 
         Text(
-            text = "Lista de tarefas",
+            "Lista de tarefas",
             fontSize = 19.sp,
             fontWeight = FontWeight.Bold,
             color = MarromTarefas
         )
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(Modifier.height(10.dp))
 
         when (val estado = uiState) {
             UiState.Carregando -> {
@@ -248,62 +182,39 @@ fun TelaTarefas(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     CircularProgressIndicator(color = VerdeTarefas)
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(Modifier.height(8.dp))
                     Text("Carregando tarefas...", color = CinzaTarefas)
                 }
             }
 
-            is UiState.Erro -> {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(
-                        containerColor = BrancoTarefas
-                    )
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text(
-                            "Não foi possível carregar as tarefas.",
-                            color = MarromTarefas,
-                            fontWeight = FontWeight.Bold
-                        )
-
-                        Text(
-                            estado.mensagem,
-                            color = CinzaTarefas,
-                            fontSize = 12.sp
-                        )
-
-                        Spacer(modifier = Modifier.height(12.dp))
-
-                        Button(
-                            onClick = { viewModel.carregarTarefas() },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = VerdeTarefas
-                            )
-                        ) {
-                            Text("Tentar novamente")
-                        }
-                    }
-                }
+            UiState.Vazio -> {
+                Text(
+                    "Nenhuma tarefa cadastrada ainda.",
+                    color = CinzaTarefas,
+                    modifier = Modifier.padding(20.dp)
+                )
             }
 
-            UiState.Vazio -> {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(
-                        containerColor = BrancoTarefas
-                    )
+            is UiState.Erro -> {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        "Nenhuma tarefa cadastrada ainda.",
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(20.dp),
-                        color = CinzaTarefas
+                        "Não foi possível carregar as tarefas.",
+                        color = MarromTarefas,
+                        fontWeight = FontWeight.Bold
                     )
+
+                    Text(estado.mensagem, color = CinzaTarefas)
+
+                    Button(
+                        onClick = { viewModel.carregarTarefas() },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = VerdeTarefas
+                        )
+                    ) {
+                        Text("Tentar novamente")
+                    }
                 }
             }
 
@@ -312,10 +223,7 @@ fun TelaTarefas(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    items(
-                        items = estado.itens,
-                        key = { it.id }
-                    ) { tarefa ->
+                    items(tarefas, key = { it.id }) { tarefa ->
                         Card(
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(18.dp),
@@ -323,25 +231,23 @@ fun TelaTarefas(
                                 containerColor = BrancoTarefas
                             )
                         ) {
-                            Column(modifier = Modifier.padding(14.dp)) {
+                            Column(Modifier.padding(14.dp)) {
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Checkbox(
                                         checked = tarefa.concluida,
                                         onCheckedChange = { marcada ->
-                                            scope.launch {
-                                                dao.atualizar(
-                                                    tarefa.copy(concluida = marcada)
-                                                )
-                                            }
+                                            viewModel.atualizarTarefa(
+                                                tarefa.copy(concluida = marcada)
+                                            )
                                         },
                                         colors = CheckboxDefaults.colors(
                                             checkedColor = VerdeTarefas
                                         )
                                     )
 
-                                    Column(modifier = Modifier.weight(1f)) {
+                                    Column(Modifier.weight(1f)) {
                                         Text(
                                             tarefa.titulo,
                                             fontSize = 16.sp,
@@ -350,7 +256,8 @@ fun TelaTarefas(
                                         )
 
                                         Text(
-                                            if (tarefa.concluida) "Concluída" else "Pendente",
+                                            if (tarefa.concluida) "Concluída"
+                                            else "Pendente",
                                             fontSize = 13.sp,
                                             color = VerdeTarefas
                                         )
@@ -385,9 +292,14 @@ fun TelaTarefas(
                                     horizontalArrangement = Arrangement.End
                                 ) {
                                     TextButton(
-                                        onClick = { tarefaExcluir = tarefa }
+                                        onClick = {
+                                            tarefaExcluir = tarefa
+                                        }
                                     ) {
-                                        Text("Excluir", color = VerdeTarefas)
+                                        Text(
+                                            "Excluir",
+                                            color = VerdeTarefas
+                                        )
                                     }
                                 }
                             }
@@ -400,9 +312,14 @@ fun TelaTarefas(
 
     tarefaExcluir?.let { tarefa ->
         AlertDialog(
-            onDismissRequest = { tarefaExcluir = null },
+            onDismissRequest = {
+                tarefaExcluir = null
+            },
             title = {
-                Text("Excluir tarefa?", color = MarromTarefas)
+                Text(
+                    "Excluir tarefa?",
+                    color = MarromTarefas
+                )
             },
             text = {
                 Text("Deseja excluir a tarefa \"${tarefa.titulo}\"?")
@@ -410,14 +327,7 @@ fun TelaTarefas(
             confirmButton = {
                 Button(
                     onClick = {
-                        scope.launch {
-                            try {
-                                dao.excluir(tarefa)
-                            } catch (_: Exception) {
-                                viewModel.carregarTarefas()
-                            }
-                        }
-
+                        viewModel.excluirTarefa(tarefa)
                         tarefaExcluir = null
                     },
                     colors = ButtonDefaults.buttonColors(
@@ -428,11 +338,49 @@ fun TelaTarefas(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { tarefaExcluir = null }) {
+                TextButton(
+                    onClick = {
+                        tarefaExcluir = null
+                    }
+                ) {
                     Text("Cancelar", color = MarromTarefas)
                 }
             },
             containerColor = BrancoTarefas
         )
+    }
+}
+
+@Composable
+private fun RowScope.ResumoTarefa(
+    titulo: String,
+    quantidade: Int
+) {
+    Card(
+        modifier = Modifier.weight(1f),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = BrancoTarefas
+        )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                titulo,
+                color = CinzaTarefas,
+                fontSize = 12.sp
+            )
+
+            Text(
+                quantidade.toString(),
+                color = MarromTarefas,
+                fontSize = 23.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
     }
 }

@@ -1,4 +1,3 @@
-
 package com.example.estudai.ui
 
 import androidx.compose.foundation.background
@@ -15,9 +14,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.estudai.data.Materia
-import com.example.estudai.data.MateriaDao
+import com.example.estudai.viewmodel.MateriaViewModel
 
-// CORES DO ESTUDAE
 private val Bege = Color(0xFFF5F1E9)
 private val Marrom = Color(0xFF514238)
 private val Verde = Color(0xFF77856B)
@@ -26,23 +24,22 @@ private val Cinza = Color(0xFF827B72)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TelaMaterias(
-    dao: MateriaDao,
-    aoInserir: (Materia) -> Unit,
-    aoExcluir: (Materia) -> Unit,
-    aoAtualizar: (Materia) -> Unit,
+fun TelaMateriasScreen(
+    viewModel: MateriaViewModel,
     onVoltar: () -> Unit = {}
 ) {
     var nome by remember { mutableStateOf("") }
     var professor by remember { mutableStateOf("") }
     var erro by remember { mutableStateOf(false) }
+    var materiaEditando by remember { mutableStateOf<Materia?>(null) }
 
-    var materiaEditando by remember {
-        mutableStateOf<Materia?>(null)
+    val estado by viewModel.uiState.collectAsState()
+    val mensagemErro by viewModel.mensagemErro.collectAsState()
+
+    val materias: List<Materia> = when (val resultado = estado) {
+        is UiState.Sucesso -> resultado.itens
+        else -> emptyList()
     }
-
-    val materias by dao.listarTodas()
-        .collectAsState(initial = emptyList())
 
     Scaffold(
         containerColor = Bege,
@@ -51,15 +48,14 @@ fun TelaMaterias(
                 title = {
                     Column {
                         Text(
-                            text = "ESTUDAÊ",
+                            "ESTUDAÊ",
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 3.sp,
                             color = Marrom
                         )
-
                         Text(
-                            text = "Minhas matérias",
+                            "Minhas matérias",
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
                             color = Marrom
@@ -68,10 +64,7 @@ fun TelaMaterias(
                 },
                 navigationIcon = {
                     TextButton(onClick = onVoltar) {
-                        Text(
-                            text = "Voltar",
-                            color = Verde
-                        )
+                        Text("Voltar", color = Verde)
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -80,7 +73,6 @@ fun TelaMaterias(
             )
         }
     ) { padding ->
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -88,28 +80,25 @@ fun TelaMaterias(
                 .background(Bege)
                 .padding(horizontal = 20.dp)
         ) {
-
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(Modifier.height(20.dp))
 
             Text(
-                text = "Minhas matérias 📚",
+                "Minhas matérias 📚",
                 fontSize = 27.sp,
                 fontWeight = FontWeight.Bold,
                 color = Marrom
             )
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(Modifier.height(6.dp))
 
             Text(
-                text = "Organize suas disciplinas e acompanhe seus estudos.",
+                "Organize suas disciplinas e acompanhe seus estudos.",
                 fontSize = 14.sp,
-                color = Cinza,
-                lineHeight = 21.sp
+                color = Cinza
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(Modifier.height(24.dp))
 
-            // CARD PRINCIPAL
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
@@ -117,67 +106,53 @@ fun TelaMaterias(
                     containerColor = Marrom
                 )
             ) {
-                Column(
-                    modifier = Modifier.padding(22.dp)
-                ) {
+                Column(Modifier.padding(22.dp)) {
                     Text(
-                        text = "SUA JORNADA DE APRENDIZADO",
+                        "SUA JORNADA DE APRENDIZADO",
                         fontSize = 10.sp,
                         letterSpacing = 2.sp,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFFD9CDBB)
                     )
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(Modifier.height(12.dp))
 
                     Text(
-                        text = "Conhecimento se constrói todos os dias.",
+                        "Conhecimento se constrói todos os dias.",
                         fontSize = 23.sp,
                         fontWeight = FontWeight.Bold,
                         color = Branco
                     )
 
-                    Spacer(modifier = Modifier.height(10.dp))
+                    Spacer(Modifier.height(10.dp))
 
                     Text(
-                        text = "Cadastre suas matérias e organize melhor sua vida escolar.",
+                        "Cadastre suas matérias e organize melhor sua vida escolar.",
                         fontSize = 13.sp,
-                        color = Color(0xFFE5DED4),
-                        lineHeight = 20.sp
+                        color = Color(0xFFE5DED4)
                     )
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(Modifier.height(12.dp))
 
                     Text(
-                        text = "✦ Cada matéria é um novo aprendizado.",
+                        "✦ Cada matéria é um novo aprendizado.",
                         color = Color(0xFFD5C5A9),
                         fontSize = 12.sp
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(Modifier.height(28.dp))
 
-            // CADASTRO
             Text(
-                text = if (materiaEditando == null)
-                    "Adicionar matéria"
-                else
-                    "Editar matéria",
+                if (materiaEditando == null) "Adicionar matéria"
+                else "Editar matéria",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = Marrom
             )
 
-            Spacer(modifier = Modifier.height(6.dp))
-
-            Text(
-                text = "Preencha as informações da disciplina.",
-                fontSize = 13.sp,
-                color = Cinza
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(Modifier.height(16.dp))
 
             OutlinedTextField(
                 value = nome,
@@ -197,7 +172,7 @@ fun TelaMaterias(
                 )
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(Modifier.height(10.dp))
 
             OutlinedTextField(
                 value = professor,
@@ -218,35 +193,38 @@ fun TelaMaterias(
             )
 
             if (erro) {
-                Spacer(modifier = Modifier.height(6.dp))
-
                 Text(
-                    text = "Preencha o nome da matéria e do professor.",
+                    "Preencha o nome da matéria e do professor.",
                     color = Color(0xFF9B5148),
                     fontSize = 12.sp
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            mensagemErro?.let { mensagem ->
+                Text(
+                    mensagem,
+                    color = Color(0xFF9B5148),
+                    fontSize = 12.sp
+                )
+            }
+
+            Spacer(Modifier.height(16.dp))
 
             Button(
                 onClick = {
-                    // Fronteira: impede o cadastro quando o nome da matéria
-// ou do professor está vazio ou contém apenas espaços.
                     if (nome.isNotBlank() && professor.isNotBlank()) {
+                        val atual = materiaEditando
 
-                        val materiaAtual = materiaEditando
-
-                        if (materiaAtual == null) {
-                            aoInserir(
+                        if (atual == null) {
+                            viewModel.inserirMateria(
                                 Materia(
                                     nome = nome.trim(),
                                     professor = professor.trim()
                                 )
                             )
                         } else {
-                            aoAtualizar(
-                                materiaAtual.copy(
+                            viewModel.atualizarMateria(
+                                atual.copy(
                                     nome = nome.trim(),
                                     professor = professor.trim()
                                 )
@@ -257,7 +235,6 @@ fun TelaMaterias(
                         professor = ""
                         erro = false
                         materiaEditando = null
-
                     } else {
                         erro = true
                     }
@@ -273,12 +250,9 @@ fun TelaMaterias(
                 )
             ) {
                 Text(
-                    text = if (materiaEditando == null)
-                        "Cadastrar matéria"
-                    else
-                        "Salvar alterações",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp
+                    if (materiaEditando == null) "Cadastrar matéria"
+                    else "Salvar alterações",
+                    fontWeight = FontWeight.Bold
                 )
             }
 
@@ -287,172 +261,132 @@ fun TelaMaterias(
                     onClick = {
                         nome = ""
                         professor = ""
-                        erro = false
                         materiaEditando = null
+                        erro = false
                     }
                 ) {
-                    Text(
-                        text = "Cancelar edição",
-                        color = Verde
-                    )
+                    Text("Cancelar edição", color = Verde)
                 }
             }
 
-            Spacer(modifier = Modifier.height(28.dp))
+            Spacer(Modifier.height(24.dp))
 
-            // LISTA DE MATÉRIAS
             Text(
-                text = "Minhas matérias",
+                "Minhas matérias",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 color = Marrom
             )
 
-            Spacer(modifier = Modifier.height(6.dp))
-
             Text(
-                text = "${materias.size} matéria(s) cadastrada(s)",
+                "${materias.size} matéria(s) cadastrada(s)",
                 fontSize = 13.sp,
                 color = Cinza
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
-    // Fronteira: quando ainda não existem matérias cadastradas,
-// apresenta uma mensagem orientando o usuário a adicionar uma.
-            if (materias.isEmpty()) {
+            Spacer(Modifier.height(12.dp))
 
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = Branco
-                    )
-                ) {
-                    Column(
-                        modifier = Modifier
+            when (val resultado = estado) {
+                UiState.Carregando -> {
+                    Box(
+                        Modifier
                             .fillMaxWidth()
-                            .padding(24.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
+                            .weight(1f),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            text = "📚",
-                            fontSize = 32.sp
-                        )
-
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        Text(
-                            text = "Nenhuma matéria cadastrada!",
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Marrom
-                        )
-
-                        Spacer(modifier = Modifier.height(6.dp))
-
-                        Text(
-                            text = "Adicione suas matérias para começar a organizar seus estudos.",
-                            fontSize = 13.sp,
-                            color = Cinza
-                        )
+                        CircularProgressIndicator(color = Verde)
                     }
                 }
 
-            } else {
+                UiState.Vazio -> {
+                    Text(
+                        "📚 Nenhuma matéria cadastrada ainda.",
+                        color = Cinza,
+                        modifier = Modifier.padding(20.dp)
+                    )
+                }
 
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
+                is UiState.Erro -> {
+                    Column {
+                        Text(
+                            resultado.mensagem,
+                            color = Color(0xFF9B5148)
+                        )
 
-                    // Fronteira: cada matéria utiliza seu próprio ID como chave,
-// evitando confusão entre itens durante atualizações e exclusões.
-                    items(
-                        items = materias,
-                        key = { it.id }
-                    ) { materia ->
-
-                        Card(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(20.dp),
-                            colors = CardDefaults.cardColors(
-                                containerColor = Branco
-                            )
+                        TextButton(
+                            onClick = { viewModel.carregarMaterias() }
                         ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(18.dp),
-                                verticalAlignment = Alignment.CenterVertically
+                            Text("Tentar novamente", color = Verde)
+                        }
+                    }
+                }
+
+                is UiState.Sucesso -> {
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        items(materias, key = { it.id }) { materia ->
+                            Card(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(20.dp),
+                                colors = CardDefaults.cardColors(
+                                    containerColor = Branco
+                                )
                             ) {
-                                Surface(
-                                    shape = RoundedCornerShape(14.dp),
-                                    color = Color(0xFFE7E9DE)
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(16.dp),
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Text(
-                                        text = "📚",
-                                        fontSize = 23.sp,
-                                        modifier = Modifier.padding(12.dp)
-                                    )
-                                }
+                                    Text("📚", fontSize = 24.sp)
 
-                                Spacer(modifier = Modifier.width(14.dp))
+                                    Spacer(Modifier.width(12.dp))
 
-                                Column(
-                                    modifier = Modifier.weight(1f)
-                                ) {
-                                    Text(
-                                        text = materia.nome,
-                                        fontSize = 16.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        color = Marrom
-                                    )
-
-                                    Spacer(modifier = Modifier.height(4.dp))
-
-                                    Text(
-                                        text = "Professor: ${materia.professor}",
-                                        fontSize = 13.sp,
-                                        color = Verde
-                                    )
-                                }
-
-                                Column(
-                                    horizontalAlignment = Alignment.End
-                                ) {
-                                    TextButton(
-                                        onClick = {
-                                            materiaEditando = materia
-                                            nome = materia.nome
-                                            professor = materia.professor
-                                            erro = false
-                                        }
-                                    ) {
+                                    Column(Modifier.weight(1f)) {
                                         Text(
-                                            text = "Editar",
-                                            color = Verde
+                                            materia.nome,
+                                            fontWeight = FontWeight.Bold,
+                                            color = Marrom
+                                        )
+
+                                        Text(
+                                            "Professor: ${materia.professor}",
+                                            color = Verde,
+                                            fontSize = 13.sp
                                         )
                                     }
 
-                                    TextButton(
-                                        onClick = {
-                                            aoExcluir(materia)
-                                            // Fronteira: se a matéria excluída estiver sendo editada,
-// cancela a edição e limpa os campos para evitar dados antigos.
-                                            if (materiaEditando?.id == materia.id) {
-                                                materiaEditando = null
-                                                nome = ""
-                                                professor = ""
-                                                erro = false
+                                    Column {
+                                        TextButton(
+                                            onClick = {
+                                                materiaEditando = materia
+                                                nome = materia.nome
+                                                professor = materia.professor
                                             }
+                                        ) {
+                                            Text("Editar", color = Verde)
                                         }
-                                    ) {
-                                        Text(
-                                            text = "Excluir",
-                                            color = Color(0xFF9B5148)
-                                        )
+
+                                        TextButton(
+                                            onClick = {
+                                                viewModel.excluirMateria(materia)
+
+                                                if (materiaEditando?.id == materia.id) {
+                                                    materiaEditando = null
+                                                    nome = ""
+                                                    professor = ""
+                                                }
+                                            }
+                                        ) {
+                                            Text(
+                                                "Excluir",
+                                                color = Color(0xFF9B5148)
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -461,42 +395,7 @@ fun TelaMaterias(
                 }
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
-
-            // FRASE FINAL
-            Surface(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(20.dp),
-                color = Color(0xFFE7E9DE)
-            ) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = "✦",
-                        fontSize = 22.sp,
-                        color = Verde
-                    )
-
-                    Spacer(modifier = Modifier.height(8.dp))
-
-                    Text(
-                        text = "Cada pequeno passo conta.",
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Marrom
-                    )
-
-                    Text(
-                        text = "Continue construindo seu futuro.",
-                        fontSize = 13.sp,
-                        color = Cinza
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(Modifier.height(20.dp))
         }
     }
 }

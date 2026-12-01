@@ -15,7 +15,7 @@ Este arquivo orienta o Gemini e qualquer outra ferramenta de inteligência artif
 - **Ana Beatriz Costa:** cadastro de matérias, banco de dados Room e persistência dos dados das matérias.
 - **Ketsoanny Nathielly:** cadastro e gerenciamento de tarefas, horários de estudo e documentação do projeto.
 - **Ikalimony Helissa:** cadastro, organização e visualização dos horários de estudo, em integração com o banco de dados Room.
-- **Estefani Maria:** desenvolvimento da visualização da rotina de estudos, integração das funcionalidades, testes e registro de problemas encontrados.
+
 
 Todas as integrantes devem participar da revisão do código, dos testes, da documentação e da preparação da entrega final. As responsabilidades podem ser ajustadas de acordo com as necessidades do projeto e os acordos da equipe.
 

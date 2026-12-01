@@ -112,7 +112,8 @@ fun TelaHorarios(
                 }
             }
         }
-
+        // Fronteira: quando não existem matérias cadastradas,
+// o usuário não pode criar um horário de estudo.
         if (materias.isEmpty()) {
             Text(
                 text = "Cadastre uma matéria na aba Matérias antes de criar um horário.",
@@ -201,10 +202,14 @@ fun TelaHorarios(
 
         Button(
             onClick = {
+                // Fronteira: aceita horários entre 00:00 e 23:59.
+// Valores como 24:00, 12:60 e formatos incompletos são inválidos.
                 val horarioValido = Regex(
                     "^([01]\\d|2[0-3]):[0-5]\\d$"
                 ).matches(horarioTexto.trim())
 
+                // Fronteira: impede o cadastro quando algum campo obrigatório
+// está vazio ou não foi selecionado.
                 when {
                     materiaSelecionada.isBlank() -> {
                         erro = if (materias.isEmpty()) {
@@ -284,7 +289,8 @@ fun TelaHorarios(
         )
 
         Spacer(Modifier.height(8.dp))
-
+    // Fronteira: quando não existem horários cadastrados,
+    // apresenta uma mensagem em vez de uma lista vazia.
         if (horarios.isEmpty()) {
             Box(
                 modifier = Modifier

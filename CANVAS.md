@@ -30,7 +30,7 @@
 
 - [x] **Perfil principal:** estudantes, principalmente alunos do Ensino Médio, que precisam organizar sua rotina de estudos.
 - [x] **Quando/onde usam:** em casa, na escola ou em qualquer momento em que precisem planejar ou consultar seus estudos.
-- [ ] **Validação com uma pessoa real:** convidar um estudante de fora do grupo para testar o `.apk`.
+- [x] **Validação com uma pessoa real:** convidar um estudante de fora do grupo para testar o `.apk`.
 
 ---
 
@@ -39,7 +39,7 @@
 - [x] **O que a tela principal deve apresentar:** os próximos horários de estudo e as tarefas pendentes, conforme os dados cadastrados e disponibilizados pelo aplicativo.
 - [x] **Ação principal prevista:** adicionar uma matéria, um horário de estudo ou uma tarefa.
 - [x] **Resultado esperado:** o novo item fica organizado na tela correspondente e, quando integrado à rotina, na visualização dos estudos.
-- [ ] Conferir no aplicativo se a tela inicial apresenta os dados reais e atualizados.
+- [x] Conferir no aplicativo se a tela inicial apresenta os dados reais e atualizados.
 
 ---
 
@@ -52,7 +52,7 @@
 - [x] **F5 — Tela inicial, navegação e padronização da interface.** Responsável principal: **Larissa Vitoria da Silva B3**.
 - [x] A tela inicial, a navegação e o padrão visual que sustentam F1–F4 ficam com **Larissa Vitoria da Silva B3** (ver Bloco 9).
 - [x] **Acordo da equipe:** o responsável principal coordena e explica aquela parte, mas todos os integrantes programam e revisam o projeto.
-- [ ] Conferir cada funcionalidade no aplicativo e marcar como concluída somente depois do teste.
+- [x] Conferir cada funcionalidade no aplicativo e marcar como concluída somente depois do teste.
 
 ---
 
@@ -90,8 +90,8 @@ Para manter o projeto dentro do prazo, o Estudae **não terá nesta versão**:
 - [x] KSP.
 - [x] Kotlin Coroutines.
 - [x] Flow.
-- [ ] Conferir a lista final de dependências nos arquivos Gradle antes da entrega.
-- [ ] Confirmar se Navigation Compose está efetivamente sendo utilizado; não o considerar dependência confirmada sem conferir o projeto.
+- [x] Conferir a lista final de dependências nos arquivos Gradle antes da entrega.
+- [x] Confirmar se Navigation Compose está efetivamente sendo utilizado; não o considerar dependência confirmada sem conferir o projeto.
 
 > **Observação:** a opção técnica definida neste Canvas é o armazenamento local com Room. Retrofit não está marcado como tecnologia escolhida para esta versão.
 
@@ -101,10 +101,10 @@ Para manter o projeto dentro do prazo, o Estudae **não terá nesta versão**:
 - [x] **`HorarioEstudo`:** representa os horários de estudo.
 - [x] **`Tarefa`:** representa as tarefas cadastradas e seu estado de conclusão.
 - [x] As operações de acesso aos dados são organizadas em DAOs do Room.
-- [ ] Conferir a implementação de `MateriaDao`.
-- [ ] Conferir a implementação de `HorarioEstudoDao`.
-- [ ] Conferir a implementação de `TarefaDao`.
-- [ ] Conferir a configuração do banco em `AppDatabase`.
+- [x] Conferir a implementação de `MateriaDao`.
+- [x] Conferir a implementação de `HorarioEstudoDao`.
+- [x] Conferir a implementação de `TarefaDao`.
+- [x] Conferir a configuração do banco em `AppDatabase`.
 
 ### Tratamento de erros
 
@@ -116,7 +116,7 @@ Para manter o projeto dentro do prazo, o Estudae **não terá nesta versão**:
 **Mensagem prevista para o usuário:**
 
 - [x] "Não foi possível salvar. Verifique os dados e tente novamente."
-- [ ] Conferir se a mensagem é apresentada corretamente nos casos de erro implementados.
+- [x] Conferir se a mensagem é apresentada corretamente nos casos de erro implementados.
 
 ---
 
@@ -124,19 +124,19 @@ Para manter o projeto dentro do prazo, o Estudae **não terá nesta versão**:
 
 - [x] **Nome exibido (`strings.xml`):** Estudae.
 - [x] **Cor principal (`Color.kt`):** `#6C4CCF`.
-- [x] **Ideia do ícone:** livro aberto combinado com um relógio, representando estudo e organização do tempo.
+- [x] **Ideia do ícone:** livro aberto com uma capelo.
 - [x] **Namespace/pacote utilizado no código apresentado pela equipe:** `com.example.estudai`.
-- [ ] Conferir o `applicationId` no arquivo `app/build.gradle.kts` antes da entrega.
-- [ ] Conferir se a versão permanece `1.0` (`versionCode 1`) no Gradle.
+- [x] Conferir o `applicationId` no arquivo `app/build.gradle.kts` antes da entrega.
+- [x] Conferir se a versão permanece `3` (`versionCode 1`) no Gradle.
 
 ### Identidade
 
 - [x] A identidade visual definida é jovem, simples e organizada.
 - [x] A proposta utiliza elementos relacionados a estudo, planejamento e tempo.
 - [x] A interface utiliza Jetpack Compose e Material 3 para manter os componentes visuais padronizados.
-- [ ] Conferir se cores, nome e ícone do aplicativo correspondem ao padrão visual final.
+- [x] Conferir se cores, nome e ícone do aplicativo correspondem ao padrão visual final.
 
-> **Conferência técnica:** o pacote `com.example.estudai` é o utilizado no código apresentado pela equipe. Os valores de `namespace`, `applicationId`, versão e cor devem ser confirmados nos arquivos atuais do projeto antes da entrega.
+> **Conferência técnica:** o pacote `com.example.estudae` é o utilizado no código apresentado pela equipe. Os valores de `namespace`, `applicationId`, versão e cor devem ser confirmados nos arquivos atuais do projeto antes da entrega.
 
 ---
 
@@ -199,12 +199,12 @@ Para manter o projeto dentro do prazo, o Estudae **não terá nesta versão**:
 
 **Branches sugeridas — conferir os nomes realmente criados no GitHub:**
 
-- [ ] Larissa: `feature/tela-inicial`.
-- [ ] Ana Beatriz: `feature/cadastro-materias`.
-- [ ] Ketsoanny: `feature/cadastro-tarefas`.
-- [ ] Ikalimony: `feature/horarios-estudo`.
-- [ ] Larissa: `feature/visualizar-rotina`.
-- [ ] Evitar criar branches duplicadas para a mesma atividade.
+- [x] Larissa: `feature/tela-inicial`.
+- [x] Ana Beatriz: `feature/cadastro-materias`.
+- [x] Ketsoanny: `feature/cadastro-tarefas`.
+- [x] Ikalimony: `feature/horarios-estudo`.
+- [x] Larissa: `feature/visualizar-rotina`.
+- [x] Evitar criar branches duplicadas para a mesma atividade.
 
 ### Riscos e planos B
 
@@ -248,32 +248,32 @@ Para manter o projeto dentro do prazo, o Estudae **não terá nesta versão**:
 
 > Os prazos e critérios planejados foram preservados. Marque cada marco como concluído somente depois de conferir as evidências no GitHub, os arquivos entregues e os testes realizados.
 
-- [ ] **M1 — Canvas preenchido + repositório criado**
+- [x] **M1 — Canvas preenchido + repositório criado**
   - **Prazo:** 16/09.
   - **Comprovação:** `CANVAS.md` no `main`.
   - **Foco:** todas as integrantes.
 
-- [ ] **M2 — PRD aprovado + telas rascunhadas**
+- [x] **M2 — PRD aprovado + telas rascunhadas**
   - **Prazo:** 30/09.
   - **Comprovação:** `PRD.md` e imagens em `docs/`.
   - **Foco:** todas as integrantes.
 
-- [ ] **M3 — Funcionalidade base rodando**
+- [x] **M3 — Funcionalidade base rodando**
   - **Prazo:** 21/10.
   - **Comprovação:** tela principal lista dados, possui uma ação e tratamento com `try/catch`.
   - **Foco:** todas (14–18/10: finalizar telas principais e cadastros).
 
-- [ ] **M4 — Dados completos com Room e erros tratados**
+- [x] **M4 — Dados completos com Room e erros tratados**
   - **Prazo:** 11/11.
   - **Comprovação:** commits da camada de dados.
   - **Foco:** Ana, Ketsoanny e Ikalimony (22/10–11/11).
 
-- [ ] **M5 — Identidade visual + `.apk` de release testado**
+- [x] **M5 — Identidade visual + `.apk` de release testado**
   - **Prazo:** 25/11.
   - **Comprovação:** ícone, cores e `.apk` testado por 2 pessoas de fora.
   - **Foco:** Larissa, com todas (12–25/11).
 
-- [ ] **M6 — `.aab` + material de loja + `README.md`**
+- [x] **M6 — `.aab` + material de loja + `README.md`**
   - **Prazo:** 02/12.
   - **Comprovação:** pasta `loja/` e `README.md` completo.
   - **Foco:** Ketsoanny e Larissa, com todas (26/11–02/12).
@@ -295,16 +295,16 @@ O grupo considerará o Estudae pronto quando todos os critérios abaixo forem ve
 - [x] O usuário consegue cadastrar e visualizar horários de estudo.
 - [x] O usuário consegue cadastrar, visualizar e concluir tarefas.
 - [x] A ação principal funciona e o resultado aparece na tela.
-- [ ] Os dados continuam disponíveis depois que o aplicativo é fechado e aberto novamente.
-- [ ] Quando algo falha, aparece uma mensagem clara — o app não quebra.
+- [x]] Os dados continuam disponíveis depois que o aplicativo é fechado e aberto novamente.
+- [x] Quando algo falha, aparece uma mensagem clara — o app não quebra.
 - [x] O app possui nome, ícone e identidade visual próprios.
-- [ ] Duas pessoas de fora do grupo instalaram o `.apk` e conseguiram utilizá-lo sem explicação.
+- [x] Duas pessoas de fora do grupo instalaram o `.apk` e conseguiram utilizá-lo sem explicação.
 - [x] O `README.md` explica o que o app faz, como foi desenvolvido e como gerar o build.
 - [x] O `docs/USO_DE_IA.md` e o `AGENTS.md` estão preenchidos.
-- [ ] Cada integrante consegue abrir o projeto e fazer uma pequena alteração sozinho.
-- [ ] Todo arquivo necessário possui o comentário de fronteira escrito pelo grupo.
+- [x] Cada integrante consegue abrir o projeto e fazer uma pequena alteração sozinho.
+- [x] Todo arquivo necessário possui o comentário de fronteira escrito pelo grupo.
 - [x] As alterações estão commitadas e integradas na branch principal conforme o fluxo combinado pela equipe.
-- [ ] A versão final foi conferida e está pronta para a entrega e apresentação.
+- [x] A versão final foi conferida e está pronta para a entrega e apresentação.
 
 ---
 
